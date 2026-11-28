@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import SEO from '../components/SEO';
+import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
+import SectionHeading from '../components/SectionHeading';
+import CTABand from '../components/CTABand';
+import InsightCard from '../components/cards/InsightCard';
+import { img } from '../data/site';
+import { insights, insightCategories } from '../data/insights';
+
+const HEADER_IMAGE = img(
+  'Flat lay of solar energy learning materials, notebook, inverter manual and small solar component on a clean desk, soft natural light, editorial style',
+  'landscape_16_9'
+);
+
+export default function Insights() {
+  const [active, setActive] = useState('All');
+  const list = active === 'All' ? insights : insights.filter((i) => i.category === active);
+  const cats = ['All', ...insightCategories];
+
+  return (
+    <>
+      <SEO
+        title="Insights"
+        description="Educational articles on solar energy, batteries, inverters, system sizing, energy efficiency and buying advice for Nigerian homes and businesses."
+        image={HEADER_IMAGE}
+      />
+
+      <PageHeader
+        eyebrow="Insights & Education"
+        title="Understand your energy before you invest"
+        description="Practical, jargon-light guides on solar, batteries, inverters, sizing and buying — written to help you decide with confidence."
+        image={HEADER_IMAGE}
+        breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Insights' }]}
+      />
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Knowledge centre"
+            title="Guides, explained simply"
+            description="Filter by topic to find the guidance you need."
+          />
+
+          <Reveal className="filters" role="tablist" aria-label="Insight categories">
+            {cats.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active === cat}
+                className={`filter-pill ${active === cat ? 'is-active' : ''}`}
+                onClick={() => setActive(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </Reveal>
+
+          <div className="article-grid">
+            {list.map((a, i) => (
+              <InsightCard insight={a} delay={i % 3 ? String(i % 3) : undefined} key={a.slug} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <CTABand
+            title="Still have questions?"
+            text="Our team is happy to explain what a good system looks like for your specific situation."
+            primaryLabel="Ask a question"
+          />
+        </div>
+      </section>
+    </>
+  );
+}

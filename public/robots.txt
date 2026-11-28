@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eazivoolt.com/sitemap.xml

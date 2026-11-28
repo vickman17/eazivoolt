@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Eazivoolt">
+  <rect width="64" height="64" rx="16" fill="#143524" />
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#FCBD00" stroke-width="3" />
+  <g stroke="#FCBD00" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="6" x2="32" y2="13" />
+    <line x1="32" y1="51" x2="32" y2="58" />
+    <line x1="6" y1="32" x2="13" y2="32" />
+    <line x1="51" y1="32" x2="58" y2="32" />
+    <line x1="13.6" y1="13.6" x2="18.5" y2="18.5" />
+    <line x1="45.5" y1="45.5" x2="50.4" y2="50.4" />
+    <line x1="50.4" y1="13.6" x2="45.5" y2="18.5" />
+    <line x1="13.6" y1="50.4" x2="18.5" y2="45.5" />
+  </g>
+  <path d="M33.5 22 L26 35 H31 L30 42 L38 29 H33 Z" fill="#FCBD00" />
+</svg>

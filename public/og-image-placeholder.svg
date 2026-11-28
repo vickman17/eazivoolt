@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Eazivoolt social preview placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143524" />
+      <stop offset="1" stop-color="#0F1310" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <g transform="translate(90,200)">
+    <rect width="80" height="80" rx="20" fill="#1D4433" />
+    <circle cx="40" cy="40" r="16" fill="none" stroke="#FCBD00" stroke-width="4" />
+    <text x="0" y="150" font-family="Sora, Inter, sans-serif" font-size="72" font-weight="800" fill="#FFFFFF">Eazivoolt</text>
+    <text x="0" y="205" font-family="Inter, sans-serif" font-size="28" fill="#FCBD00" font-weight="600" letter-spacing="4">SOLAR ENERGY</text>
+    <text x="0" y="250" font-family="Inter, sans-serif" font-size="26" fill="#AEB5AE">Powering a better energy experience</text>
+  </g>
+  <rect x="90" y="500" width="140" height="8" rx="4" fill="#FCBD00" />
+</svg>
