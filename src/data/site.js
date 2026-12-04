@@ -17,7 +17,7 @@ export function img(prompt, size = 'landscape_4_3') {
 
 /* ---------- Media (CDN) ----------
    Every image/video URL is produced here, so moving media to a CDN is a
-   one-line change. Set VITE_MEDIA_BASE_URL to your provider base
+   one-line change. Set MEDIA_BASE_URL to your provider base
    (e.g. https://res.cloudinary.com/<cloud_name>) in production; leave it
    empty in development to serve the local public/images/ files. */
 

@@ -4,7 +4,7 @@ import SEO from '../components/SEO';
 import Button from '../components/Button';
 import InsightCard from '../components/cards/InsightCard';
 import { whatsapp } from '../data/site';
-import { useInsights } from '../data/useInsights';
+import { insights } from '../data/insights';
 import NotFound from './NotFound';
 
 function BodyBlock({ block, index }) {
@@ -32,7 +32,6 @@ function BodyBlock({ block, index }) {
 
 export default function InsightDetail() {
   const { slug } = useParams();
-  const insights = useInsights();
   const insight = insights.find((i) => i.slug === slug);
 
   if (!insight) return <NotFound />;

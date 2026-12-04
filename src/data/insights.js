@@ -3,15 +3,12 @@ import store from '../../data/insights.json';
 /* ============================================================
    Insights / blog — public read model.
 
-   Content lives in data/insights.json and is managed through the
-   admin area (/admin). This module exposes it to the public site.
+   Content lives in data/insights.json and is bundled at build time.
+   This module exposes it to the public site.
 
    - At build time the JSON is bundled and used to pre-render pages
      (see scripts/prerender.mjs + src/data/seo.js).
-   - At runtime the pages hydrate from the live API (see
-     src/data/useInsights.js) so edits appear without a rebuild when
-     the backend is running, and fall back to this bundled copy when
-     it is not.
+   - At runtime the pages render directly from this bundled copy.
 
    Body blocks: p | h2 | ul | callout
    ============================================================ */
