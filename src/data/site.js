@@ -1,19 +1,9 @@
 /* ============================================================
-   Central site configuration — Eazivoolt (a subsidiary of EaziPlux Africa)
+   Central site configuration — Eazivoolt (a subsidiary of EaziPlux)
    Single source of truth for brand, contact & navigation.
    Replace placeholder values (marked [PLACEHOLDER]) with real
    business details when available.
    ============================================================ */
-
-/**
- * Build a hosted image URL from a descriptive prompt.
- * Swap this helper for real Eazivoolt photography URLs when available.
- */
-export function img(prompt, size = 'landscape_4_3') {
-  return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(
-    prompt
-  )}&image_size=${size}`;
-}
 
 /* ---------- Media (CDN) ----------
    Every image/video URL is produced here, so moving media to a CDN is a
@@ -108,8 +98,8 @@ export const productGallery = (...names) =>
 export const contact = {
   phoneDisplay: '+234 903 714 6462',
   phoneRaw: '2349037146462',
-  email: 'eaziplux@gmail.com', // [PLACEHOLDER] confirm official email
-  address: 'Lakeview Phase 2, Ago palace way, Lagos state, Nigeria', // [PLACEHOLDER] add full office address
+  email: 'eaziplux@gmail.com',
+  address: 'Lakeview Phase 2, Ago Palace Way, Lagos, Lagos State, Nigeria',
   hours: 'Mon – Sat, 8:00am – 6:30pm', // [PLACEHOLDER] confirm business hours
 };
 
@@ -127,9 +117,9 @@ export const socials = [
   // { label: 'Facebook', href: '#', icon: 'Facebook' },
   // { label: 'Instagram', href: '#', icon: 'Instagram' },
   // { label: 'LinkedIn', href: '#', icon: 'Linkedin' },
-  { label: 'X', href: 'https://x.com/@eazivoolt', icon: 'Twitter' },
+  { label: 'X', href: 'https://x.com/eazivoolt', icon: 'Twitter' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@eazivoolt', icon: 'TikTok' },
-  { label: 'YouTube', href: '#', icon: 'Youtube' },
+  // { label: 'YouTube', href: '#', icon: 'Youtube' }, // [PLACEHOLDER] add real channel URL
 ];
 
 /* ---------- Navigation ---------- */
@@ -162,16 +152,17 @@ export const brand = {
   name: 'Eazivoolt',
   nameFull: 'Eazivoolt',
   sub: 'SOLAR ENERGY',
-  parent: 'EaziPlux Africa',
-  parentLine: 'A subsidiary of EaziPlux Africa',
+  parent: 'EaziPlux',
+  parentLine: 'A subsidiary of EaziPlux',
   tagline: 'Powering a better energy experience',
+  philosophy: 'Understand Before You Buy',
   descriptor: 'Solar Energy Solutions, Distribution & Consultation',
 };
 
 /* ---------- Default SEO ---------- */
 export const siteMeta = {
-  url: 'https://eazivoolt.com', // [PLACEHOLDER] confirm production domain
+  url: 'https://eazivoolt.vercel.app', // [PLACEHOLDER] switch to the custom domain once it is live
   title: 'Eazivoolt | Powering a better energy experience',
   description:
-    'Eazivoolt — a subsidiary of EaziPlux Africa — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation, equipment supply, installation and project coordination.',
+    'Eazivoolt — a subsidiary of EaziPlux — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation, equipment supply, installation and project coordination.',
 };

@@ -19,14 +19,16 @@ export default function ProductCard({ product, delay }) {
         <h3>{product.name}</h3>
         <p>{product.summary}</p>
 
-        <ul className="spec-list" aria-label={`${product.name} specifications`}>
-          {product.specs.slice(0, 3).map((spec) => (
-            <li className="spec-chip" key={spec.label}>
-              <Check size={14} aria-hidden="true" />
-              {spec.label}: {spec.value}
-            </li>
-          ))}
-        </ul>
+        {product.specs.length > 0 ? (
+          <ul className="spec-list" aria-label={`${product.name} specifications`}>
+            {product.specs.slice(0, 3).map((spec) => (
+              <li className="spec-chip" key={spec.label}>
+                <Check size={14} aria-hidden="true" />
+                {spec.label}: {spec.value}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         <div className="card-foot">
           <Button href={quoteHref} external variant="primary" size="sm" icon={MessageCircle} block>

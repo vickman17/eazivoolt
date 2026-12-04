@@ -3,14 +3,14 @@ import { productGallery } from './site';
 /* ============================================================
    Products
    NOTE: No prices or technical specifications are invented here.
-   Specification values are intentionally marked "On request" and
-   should be replaced with real datasheet figures.
+   Only figures confirmed by the supplier catalogue are listed; anything
+   not yet verified is omitted rather than shown as a placeholder value.
 
    IMAGES
    ------
    All card images are LOCAL, served from public/images/products/.
    Each `gallery` is a list of slides; each slide is a list of candidate
-   files tried in order across supported extensions (webp → jpg → jpeg → png).
+   files tried in order across supported extensions (jpg → webp → jpeg → png).
    Drop more photos into that folder (named as below) to extend a gallery.
 
    File names used here:
@@ -33,8 +33,6 @@ export const productCategories = [
   { slug: 'pvcable', label: 'Accessories' },
 ];
 
-const ON_REQUEST = 'On request';
-
 export const products = [
   {
     slug: 'monocrystalline-solar-panels',
@@ -50,12 +48,7 @@ export const products = [
       'Genuine, warranty-backed units',
       'Matched to your inverter and battery',
     ],
-    specs: [
-      { label: 'Wattage class', value: ON_REQUEST },
-      { label: 'Cell type', value: 'Monocrystalline' },
-      { label: 'Efficiency', value: ON_REQUEST },
-      { label: 'Warranty', value: ON_REQUEST },
-    ],
+    specs: [{ label: 'Cell type', value: 'Monocrystalline' }],
     gallery: productGallery('mono', 'monoanti', 'monohorizon', 'roofarray'),
   },
   {
@@ -65,7 +58,7 @@ export const products = [
     categoryLabel: 'Hybrid Inverters',
     badge: 'Best Seller',
     summary:
-      'Hybrid inverters that combine solar input, battery storage and grid supply to keep power available and switch sources intelligently.',
+      'Hybrid inverters that combine solar input, battery storage, grid and generator supply — pure sine wave output with MPPT solar charging.',
     features: [
       'Solar + battery + grid integration',
       'Pure sine wave output',
@@ -73,17 +66,35 @@ export const products = [
       'App and monitoring compatible (model dependent)',
     ],
     specs: [
-      { label: 'Capacity range', value: ON_REQUEST },
       { label: 'Output waveform', value: 'Pure sine wave' },
-      { label: 'Battery compatibility', value: ON_REQUEST },
       { label: 'Monitoring', value: 'Model dependent' },
     ],
     gallery: productGallery('wthdhybrid', 'vanyohybrid', 'kva2,5', 'kva2,5des'),
+    /* Verified model data only. Per-model electrical ratings that are not
+       confirmed by the catalogue are omitted — never inferred, and never
+       copied from one variant to another. */
+    models: [
+      {
+        brand: 'WTHD',
+        name: 'HE200 series',
+        format: 'Hybrid inverter',
+        variants: ['3 kVA', '5.5 kVA', '6.2 kVA'],
+        note:
+          'Electrical ratings differ between the 3 kVA, 5.5 kVA and 6.2 kVA models — confirm per model before ordering.',
+        specs: [
+          { label: 'Output waveform', value: 'Pure sine wave' },
+          { label: 'Output voltage', value: '230 V AC' },
+          { label: 'Nominal battery voltage', value: '48 VDC' },
+          { label: 'Solar input', value: 'MPPT controller, up to 500 V' },
+          { label: 'Energy sources', value: 'Grid, solar, battery, generator' },
+        ],
+      },
+    ],
   },
   {
     slug: 'offGrid',
     name: 'Off-Grid Inverters',
-    category: 'inverters',
+    category: 'hybrid-inverters',
     categoryLabel: 'Hybrid Inverters',
     summary:
       'Off-grid inverter solutions for locations without dependable grid access, built around battery storage and solar charging.',
@@ -94,10 +105,8 @@ export const products = [
       'Scalable for growing demand',
     ],
     specs: [
-      { label: 'Capacity range', value: ON_REQUEST },
       { label: 'Output waveform', value: 'Pure sine wave' },
       { label: 'Charge controller', value: 'Model dependent' },
-      { label: 'Warranty', value: ON_REQUEST },
     ],
     gallery: productGallery('wthdsetup', 'inverterarray', 'kva11', 'wthd3kva'),
   },
@@ -108,20 +117,88 @@ export const products = [
     categoryLabel: 'Lithium Batteries',
     badge: 'Long Life',
     summary:
-      'Lithium iron phosphate (LiFePO4) battery storage — deep-cycle, safe and durable — the recommended storage for modern solar systems.',
+      'Deep-cycle LiFePO4 storage in 51.2 V wall-mount, rack-mount and stacked formats — safe, long-life storage for modern solar systems.',
     features: [
       'Deep-cycle LiFePO4 chemistry',
       'Long service life and stable performance',
       'Rack, wall and modular formats',
       'Integrates with hybrid inverters',
     ],
-    specs: [
-      { label: 'Capacity', value: ON_REQUEST },
-      { label: 'Chemistry', value: 'LiFePO4' },
-      { label: 'Cycle life', value: ON_REQUEST },
-      { label: 'Warranty', value: ON_REQUEST },
-    ],
+    specs: [{ label: 'Chemistry', value: 'LiFePO4' }],
     gallery: productGallery('kw8', 'kw15', 'KW2,5', 'KW5', 'V12,100AH', 'vandry'),
+    /* Verified model data only, kept distinct per brand. "Marketed capacity"
+       (a round number used in product naming) is separated from "Nominal
+       energy" (the calculated Wh figure). Cycle-life and design-life values
+       are shown with their conditions where stated, and are never presented
+       as a warranty or a guaranteed service life. */
+    models: [
+      {
+        brand: 'WTHD',
+        name: 'Wall-mount 5 kWh class',
+        format: 'Wall-mount',
+        note: 'Exact model code to be confirmed.',
+        specs: [
+          { label: 'Nominal voltage', value: '51.2 V' },
+          { label: 'Capacity (Ah)', value: '100 Ah' },
+          { label: 'Marketed capacity', value: '5 kWh class' },
+          { label: 'Nominal energy', value: '5.12 kWh' },
+          { label: 'Chemistry', value: 'LiFePO4' },
+          { label: 'Cycle life', value: '6000+ cycles at 80% DOD' },
+          { label: 'BMS', value: 'Smart BMS' },
+          { label: 'Communication', value: 'RS485 / CAN' },
+          { label: 'Warranty', value: '5 years' },
+        ],
+      },
+      {
+        brand: 'VANYO',
+        name: 'WY51.2-100',
+        format: 'Wall-mount & 3U rack-mount',
+        note: 'Supplied in wall-mount and 3U rack-mount formats.',
+        specs: [
+          { label: 'Nominal voltage', value: '51.2 V' },
+          { label: 'Capacity (Ah)', value: '100 Ah' },
+          { label: 'Marketed capacity', value: '5 kWh class' },
+          { label: 'Nominal energy', value: '5.12 kWh' },
+          { label: 'Cell configuration', value: '16S-1P' },
+          { label: 'Chemistry', value: 'LiFePO4' },
+          { label: 'Cycle life', value: '6000 cycles at 25 °C, 80% DOD' },
+          { label: 'Communication', value: 'RS485 / CAN' },
+          { label: 'Parallel capability', value: 'Up to 16 modules' },
+          { label: 'Rack-mount size (3U)', value: '442 × 420 × 133.5 mm' },
+        ],
+      },
+      {
+        brand: 'WTHD',
+        name: 'High-capacity 15 kWh class',
+        format: 'High-capacity storage',
+        note: 'Exact model code and cycle-test conditions to be confirmed.',
+        specs: [
+          { label: 'Nominal voltage', value: '51.2 V' },
+          { label: 'Capacity (Ah)', value: '300 Ah' },
+          { label: 'Marketed capacity', value: '15 kWh class' },
+          { label: 'Nominal energy', value: '15.36 kWh' },
+          { label: 'Chemistry', value: 'LiFePO4' },
+          { label: 'Cycle life', value: '6000 cycles' },
+          { label: 'BMS', value: 'Smart BMS' },
+          { label: 'Warranty', value: '5 years (manufacturer)' },
+        ],
+      },
+      {
+        brand: 'VANYO',
+        name: 'Modular stacking range',
+        format: 'Stacked modules',
+        note:
+          'Design life is a manufacturer specification, not a warranty or a guaranteed service life.',
+        specs: [
+          { label: 'Models', value: 'WY51.2-100 – WY307.2-100' },
+          { label: 'Capacity range', value: '5.12 – 30.72 kWh' },
+          { label: 'Chemistry', value: 'LiFePO4' },
+          { label: 'Cycle life', value: '6000 cycles' },
+          { label: 'Communication', value: 'RS485 / CAN' },
+          { label: 'Design life (manufacturer claim)', value: '15 years' },
+        ],
+      },
+    ],
   },
   {
     slug: 'streetlight',
@@ -136,12 +213,7 @@ export const products = [
       'No grid connection or trenching required',
       'Suited to estates, roads and compounds',
     ],
-    specs: [
-      { label: 'Lumen output', value: ON_REQUEST },
-      { label: 'Battery capacity', value: ON_REQUEST },
-      { label: 'Pole height', value: ON_REQUEST },
-      { label: 'Warranty', value: ON_REQUEST },
-    ],
+    specs: [],
     gallery: productGallery('streetlight', 'allin', 'allstr', 'allinstr', 'eyes4', 'eyes10', 'eyes10vid', 'eyes20vid' ),
   },
   {
@@ -157,12 +229,7 @@ export const products = [
       'Configurable pole and mounting options',
       'Community and estate deployments',
     ],
-    specs: [
-      { label: 'Lumen output', value: ON_REQUEST },
-      { label: 'Panel wattage', value: ON_REQUEST },
-      { label: 'Battery capacity', value: ON_REQUEST },
-      { label: 'Warranty', value: ON_REQUEST },
-    ],
+    specs: [],
     gallery: productGallery('splitLight', 'split2'),
   },
   // {

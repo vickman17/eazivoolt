@@ -78,14 +78,25 @@ async function main() {
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
     );
 
-    // App shell for client-only routes (e.g. /admin, 404s). `template` is the
-    // original Vite build with an empty #root, so the browser renders these
-    // pages from scratch instead of hydrating pre-rendered content that does
-    // not match the requested route.
-    writeFileSync(resolve(distDir, 'app-shell.html'), template);
+    // App shell for client-only routes (e.g. /admin) and the custom 404.
+    // Both are rendered from the original Vite build (empty #root) so the
+    // browser renders them from scratch, and both carry a noindex head so a
+    // private or not-found response never exposes the home page's canonical.
+    const { brand } = await vite.ssrLoadModule('/src/data/site.js');
+    const noindexHead = [
+      `<title>${brand.name}</title>`,
+      `<meta name="robots" content="noindex, nofollow" />`,
+    ].join('\n    ');
+    const shell = template.replace(
+      /<!--seo-start-->[\s\S]*?<!--seo-end-->/,
+      `${SEO_START}\n    ${noindexHead}\n    ${SEO_END}`
+    );
+    writeFileSync(resolve(distDir, 'app-shell.html'), shell);
+    // Vercel serves this for any unmatched path with a real 404 status code.
+    writeFileSync(resolve(distDir, '404.html'), shell);
 
     console.log(`[prerender] ${PRERENDER_ROUTES.length} routes written to dist/`);
-    console.log(`[prerender] sitemap.xml regenerated (${PRERENDER_ROUTES.length} URLs)`);
+    console.log('[prerender] sitemap.xml, app-shell.html and 404.html regenerated');
   } finally {
     await vite.close();
   }

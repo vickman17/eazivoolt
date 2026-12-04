@@ -1,8 +1,16 @@
 {
   "rewrites": [
+    { "source": "/admin", "destination": "/app-shell.html" },
+    { "source": "/admin/(.*)", "destination": "/app-shell.html" }
+  ],
+  "headers": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/admin/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/app-shell.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }

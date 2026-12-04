@@ -53,6 +53,11 @@ export default function About() {
                 because they are sold as products rather than designed as systems. We set out to change that.
               </p>
               <p className="mt-16">
+                Our philosophy is simple — <strong>understand before you buy</strong>. We learn how you
+                actually use energy before we recommend anything, so the system you invest in matches the way
+                you live and work.
+              </p>
+              <p className="mt-16">
                 We are a Nigerian solar energy brand offering solutions, distribution, consultation and project
                 coordination. Our work sits at the intersection of technical accuracy and genuine service — we
                 help people understand their energy, then deliver systems that perform, backed by quality

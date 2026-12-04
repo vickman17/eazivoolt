@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Reveal from '../Reveal';
+import { media, mediaSrcSet, MEDIA_SIZES } from '../../data/site';
 
 /** Article card for the Insights section. */
 export default function InsightCard({ insight, delay }) {
+  const image = media(insight.image);
   return (
     <Reveal className="article-card" delay={delay}>
       <Link to={`/insights/${insight.slug}`} className="article-card__media" aria-label={insight.title}>
-        <img src={insight.image} alt={insight.title} loading="lazy" />
+        <img src={image} srcSet={mediaSrcSet(image)} sizes={MEDIA_SIZES} alt={insight.title} loading="lazy" />
       </Link>
       <div className="article-card__body">
         <div className="article-card__meta">

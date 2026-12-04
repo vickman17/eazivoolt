@@ -155,7 +155,7 @@ export default function Home() {
                 <Sparkles size={26} aria-hidden="true" />
                 <div>
                   <strong>Consultation first</strong>
-                  <span>Understand, then specify</span>
+                  <span>Understand before you buy</span>
                 </div>
               </div>
             </Reveal>

@@ -89,7 +89,7 @@ export default function Partnership() {
               <span className="eyebrow">Why partner</span>
               <h2 style={{ marginTop: 14 }}>Reliable products, backed by real technical support</h2>
               <p className="lead mt-16">
-                Eazivoolt is a Nigerian solar energy brand and a subsidiary of EaziPlux Africa. We supply
+                Eazivoolt is a Nigerian solar energy brand and a subsidiary of EaziPlux. We supply
                 genuine solar equipment and work with partners across installation, resale, projects and
                 community energy.
               </p>

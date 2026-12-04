@@ -21,6 +21,8 @@ const SUPPLY_POINTS = [
 export default function Products() {
   const [active, setActive] = useState('all');
   const list = filterProducts(active);
+  // Products that carry verified, model-level specifications.
+  const specProducts = list.filter((p) => p.models?.length);
 
   return (
     <>
@@ -94,6 +96,29 @@ export default function Products() {
         </div>
       </section>
 
+      {/* ---------- Model specifications ---------- */}
+      {specProducts.length > 0 ? (
+        <section className="section section--tight section--cream">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Specifications"
+              title="Model specifications"
+              description="Confirmed specifications for the models we can verify. Figures not listed here are confirmed against the specific model or datasheet on enquiry."
+            />
+
+            {specProducts.map((p) => (
+              <ModelSpecs key={p.slug} product={p} />
+            ))}
+
+            <Reveal className="info-note mt-32">
+              <Info size={16} aria-hidden="true" />
+              Specifications are listed per model and are not shared across a range. Send us the model
+              you are considering and we&apos;ll confirm exact figures and current pricing.
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
       {/* ---------- Quote CTA ---------- */}
       <section className="section section--dark">
         <div className="container">
@@ -133,5 +158,91 @@ export default function Products() {
         </div>
       </section>
     </>
+  );
+}
+
+/**
+ * Renders a verified, model-level specification table for one product.
+ * Rows are the union of spec labels; columns are the models/brands, kept
+ * distinct so a WTHD figure is never shown against a VANYO model.
+ */
+function ModelSpecs({ product }) {
+  const { models } = product;
+
+  const labels = [];
+  models.forEach((m) => {
+    m.specs.forEach((s) => {
+      if (!labels.includes(s.label)) labels.push(s.label);
+    });
+  });
+
+  const notes = models.filter((m) => m.note);
+  const keyOf = (m) => `${m.brand}-${m.name}`;
+
+  return (
+    <div className="model-block">
+      <div className="model-block__head">
+        <h3>{product.name}</h3>
+        <span className="project-card__cat">{product.categoryLabel}</span>
+      </div>
+
+      <div className="model-table-wrap">
+        <table className="model-table">
+          <caption className="visually-hidden">{product.name} — specifications by model</caption>
+          <thead>
+            <tr>
+              <th scope="col">Specification</th>
+              {models.map((m) => (
+                <th scope="col" key={keyOf(m)}>
+                  <span className="model-table__brand">{m.brand}</span>
+                  {m.name}
+                  {m.variants ? (
+                    <span className="model-table__variant">{m.variants.join(' · ')}</span>
+                  ) : null}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {labels.map((label) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {models.map((m) => {
+                  const spec = m.specs.find((s) => s.label === label);
+                  return <td key={`${keyOf(m)}-${label}`}>{spec ? spec.value : '—'}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {notes.length > 0 ? (
+        <ul className="model-notes">
+          {notes.map((m) => (
+            <li key={`${keyOf(m)}-note`}>
+              <strong>
+                {m.brand} {m.name}:
+              </strong>{' '}
+              {m.note}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <div className="btn-row mt-16">
+        <Button
+          href={whatsapp.enquiry(
+            `Hello Eazivoolt, I'd like specifications and pricing for the ${product.name.toLowerCase()} listed on your website.`
+          )}
+          external
+          variant="outline"
+          size="sm"
+          icon={MessageCircle}
+        >
+          Ask about these models
+        </Button>
+      </div>
+    </div>
   );
 }

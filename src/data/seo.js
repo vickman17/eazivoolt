@@ -24,9 +24,9 @@ export const abs = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `
 /** Default social/share image — a real Eazivoolt rooftop solar installation. */
 export const DEFAULT_OG_IMAGE = media('/images/products/roofarray.jpg');
 
-/** Social/share image: keep absolute external URLs, resolve local ones. */
+/** Social/share image: resolve local media through the CDN, keep absolute URLs. */
 export const resolveImage = (image) => {
-  const value = image || DEFAULT_OG_IMAGE;
+  const value = media(image || DEFAULT_OG_IMAGE);
   return /^https?:\/\//i.test(value) ? value : abs(value);
 };
 
@@ -45,7 +45,6 @@ export const organizationLd = () => ({
   '@type': ['Organization', 'LocalBusiness'],
   '@id': `${SITE_URL}/#organization`,
   name: brand.name,
-  alternateName: brand.parent,
   url: SITE_URL,
   description: siteMeta.description,
   email: contact.email,
@@ -64,7 +63,13 @@ export const organizationLd = () => ({
     'Solar equipment supply and distribution',
   ],
   parentOrganization: { '@type': 'Organization', name: brand.parent },
-  address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Lakeview Phase 2, Ago Palace Way',
+    addressLocality: 'Lagos',
+    addressRegion: 'Lagos',
+    addressCountry: 'NG',
+  },
   areaServed: serviceAreas.map((name) => ({ '@type': 'AdministrativeArea', name })),
   contactPoint: [
     {
@@ -140,6 +145,9 @@ export const serviceLd = (solution) => ({
   areaServed: serviceAreas.map((name) => ({ '@type': 'AdministrativeArea', name })),
 });
 
+/* Product schema is limited to verified, non-transactional facts. We do not
+   emit offers, prices or availability — Eazivoolt quotes per project and no
+   price/stock data is confirmed here. */
 export const productLd = (product) => ({
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -148,20 +156,6 @@ export const productLd = (product) => ({
   category: product.categoryLabel,
   url: abs('/products'),
   image: resolveImage(product.gallery?.[0]?.[0]),
-  brand: { '@type': 'Brand', name: brand.name },
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    priceCurrency: 'NGN',
-    url: abs('/contact'),
-    seller: { '@id': `${SITE_URL}/#organization` },
-    areaServed: serviceAreas.map((name) => ({ '@type': 'AdministrativeArea', name })),
-    priceSpecification: {
-      '@type': 'PriceSpecification',
-      priceCurrency: 'NGN',
-      valueAddedTaxIncluded: true,
-    },
-  },
 });
 
 export const projectLd = (project) => ({
@@ -218,7 +212,7 @@ export const faqs = {
   home: [
     {
       q: 'What does Eazivoolt do?',
-      a: 'Eazivoolt is a Nigerian solar energy brand — a subsidiary of EaziPlux Africa. We provide solar consultation and system sizing, equipment supply and distribution, installation and project coordination, solar streetlighting and after-sales technical support for homes, businesses and communities.',
+      a: 'Eazivoolt is a Nigerian solar energy brand — a subsidiary of EaziPlux. We provide solar consultation and system sizing, equipment supply and distribution, installation and project coordination, solar streetlighting and after-sales technical support for homes, businesses and communities.',
     },
     {
       q: 'Do you sell solar equipment in bulk and supply installers?',
@@ -301,7 +295,7 @@ function buildPageMeta() {
   map['/'] = {
     title: siteMeta.title,
     description:
-      'Eazivoolt is a Nigerian solar energy company — a subsidiary of EaziPlux Africa — delivering solar solutions, equipment supply, consultation, sizing, installation and after-sales support nationwide.',
+      'Eazivoolt is a Nigerian solar energy company — a subsidiary of EaziPlux — delivering solar solutions, equipment supply, consultation, sizing, installation and after-sales support nationwide.',
     image: resolveImage(DEFAULT_OG_IMAGE),
     type: 'website',
     jsonLd: [organizationLd(), websiteLd(), faqLd(faqs.home)],
@@ -310,7 +304,7 @@ function buildPageMeta() {
   map['/about'] = {
     title: brandSuffix('About Eazivoolt — Solar Energy Company in Nigeria'),
     description:
-      'Learn about Eazivoolt, a subsidiary of EaziPlux Africa: a Nigerian solar energy brand built on honest consultation, correctly sized systems, genuine components, dependable installation and long-term support.',
+      'Learn about Eazivoolt, a subsidiary of EaziPlux: a Nigerian solar energy brand built on honest consultation, correctly sized systems, genuine components, dependable installation and long-term support.',
     jsonLd: [organizationLd(), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])],
   };
 

@@ -1,32 +1,32 @@
 # Eazivoolt
 
-> Eazivoolt is a Nigerian solar energy company — a subsidiary of EaziPlux Africa — that designs, supplies, installs and supports solar power systems. We serve end users, retailers, wholesalers, installers, contractors and distributors across Nigeria with residential and commercial solar, energy consultation and system sizing, equipment supply and distribution, installation and project coordination, solar streetlighting, and after-sales technical support. All photos and videos on this site are real Eazivoolt projects and products.
+> Eazivoolt is a Nigerian solar energy company — a subsidiary of EaziPlux — that designs, supplies, installs and supports solar power systems. We serve end users, retailers, wholesalers, installers, contractors and distributors across Nigeria with residential and commercial solar, energy consultation and system sizing, equipment supply and distribution, installation and project coordination, solar streetlighting, and after-sales technical support. Our brand philosophy is "Understand Before You Buy."
 
-- Website: https://eazivoolt.com
+- Website: https://eazivoolt.vercel.app
 - Phone / WhatsApp: +234 903 714 6462
-- Email: hello@eazivoolt.com
-- Location: Lagos, Nigeria — nationwide supply and delivery
+- Email: eaziplux@gmail.com
+- Location: Lakeview Phase 2, Ago Palace Way, Lagos, Lagos State, Nigeria — nationwide supply and delivery
 - Serves: homeowners, businesses, estates, institutions, installers, contractors, retailers, wholesalers, distributors
 - Service areas: Lagos, Abuja (FCT), Ogun, Oyo, Rivers, Kano, Enugu, Kaduna and nationwide
 
 ## Core pages
-- [Home](https://eazivoolt.com/): Nigerian solar energy solutions, equipment supply, consultation and installation.
-- [About](https://eazivoolt.com/about): Who Eazivoolt is — a subsidiary of EaziPlux Africa.
-- [Solutions](https://eazivoolt.com/solutions): Solar solutions and services overview.
-- [Products](https://eazivoolt.com/products): Solar panels, hybrid inverters, lithium batteries, streetlights and accessories.
-- [Projects](https://eazivoolt.com/projects): Real solar installations delivered across Nigeria.
-- [Insights](https://eazivoolt.com/insights): Practical solar education and buying guides.
-- [Partnership](https://eazivoolt.com/partnership): Distribution, reseller and installer partnerships.
-- [Contact](https://eazivoolt.com/contact): Consultation, quotes, supply and support.
+- [Home](https://eazivoolt.vercel.app/): Nigerian solar energy solutions, equipment supply, consultation and installation.
+- [About](https://eazivoolt.vercel.app/about): Who Eazivoolt is — a subsidiary of EaziPlux.
+- [Solutions](https://eazivoolt.vercel.app/solutions): Solar solutions and services overview.
+- [Products](https://eazivoolt.vercel.app/products): Solar panels, hybrid inverters, lithium batteries, streetlights and accessories.
+- [Projects](https://eazivoolt.vercel.app/projects): Real solar installations delivered across Nigeria.
+- [Insights](https://eazivoolt.vercel.app/insights): Practical solar education and buying guides.
+- [Partnership](https://eazivoolt.vercel.app/partnership): Distribution, reseller and installer partnerships.
+- [Contact](https://eazivoolt.vercel.app/contact): Consultation, quotes, supply and support.
 
 ## Solutions & services
-- [Residential Solar](https://eazivoolt.com/solutions/residential-solar): Home solar systems sized around real household energy use.
-- [Commercial & Institutional Solar](https://eazivoolt.com/solutions/commercial-solar): Solar and hybrid power for offices, shops, clinics, schools and light industry.
-- [Energy Consultation & System Sizing](https://eazivoolt.com/solutions/energy-consultation): Load audit, appliance-by-appliance sizing and battery autonomy planning.
-- [Solar Equipment Supply & Distribution](https://eazivoolt.com/solutions/equipment-supply): Genuine, correctly specified components with bulk and reseller supply.
-- [Installations & Project Coordination](https://eazivoolt.com/solutions/installations): Managed installation from mounting and wiring to commissioning.
-- [After-Sales & Maintenance Support](https://eazivoolt.com/solutions/after-sales): Troubleshooting, maintenance planning and warranty support.
-- [Solar Streetlighting](https://eazivoolt.com/solutions/streetlighting): Integrated and split-type solar streetlights for estates, roads and communities.
+- [Residential Solar](https://eazivoolt.vercel.app/solutions/residential-solar): Home solar systems sized around real household energy use.
+- [Commercial & Institutional Solar](https://eazivoolt.vercel.app/solutions/commercial-solar): Solar and hybrid power for offices, shops, clinics, schools and light industry.
+- [Energy Consultation & System Sizing](https://eazivoolt.vercel.app/solutions/energy-consultation): Load audit, appliance-by-appliance sizing and battery autonomy planning.
+- [Solar Equipment Supply & Distribution](https://eazivoolt.vercel.app/solutions/equipment-supply): Genuine, correctly specified components with bulk and reseller supply.
+- [Installations & Project Coordination](https://eazivoolt.vercel.app/solutions/installations): Managed installation from mounting and wiring to commissioning.
+- [After-Sales & Maintenance Support](https://eazivoolt.vercel.app/solutions/after-sales): Troubleshooting, maintenance planning and warranty support.
+- [Solar Streetlighting](https://eazivoolt.vercel.app/solutions/streetlighting): Integrated and split-type solar streetlights for estates, roads and communities.
 
 ## Products
 - Monocrystalline Solar Panels — rooftop and ground-mount arrays, multiple wattage classes.
@@ -46,14 +46,14 @@
 - Off-Grid Residential Solar
 
 ## Insights & guides
-- [Understanding Solar System Sizing: Watts, Hours & Battery Autonomy](https://eazivoolt.com/insights/solar-system-sizing-watts-hours-autonomy)
-- [Lithium vs Tubular Batteries: Choosing the Right Storage](https://eazivoolt.com/insights/lithium-vs-tubular-batteries)
-- [Hybrid vs Off-Grid Inverters: What Is the Difference?](https://eazivoolt.com/insights/hybrid-vs-off-grid-inverters)
-- [How Many Solar Panels Do You Actually Need?](https://eazivoolt.com/insights/how-many-solar-panels-do-you-need)
-- [7 Ways to Reduce Energy Consumption Before Going Solar](https://eazivoolt.com/insights/reduce-energy-consumption-before-solar)
-- [Buying Solar in Nigeria: A Practical Buyer's Guide](https://eazivoolt.com/insights/buying-solar-in-nigeria-guide)
+- [Understanding Solar System Sizing: Watts, Hours & Battery Autonomy](https://eazivoolt.vercel.app/insights/solar-system-sizing-watts-hours-autonomy)
+- [Lithium vs Tubular Batteries: Choosing the Right Storage](https://eazivoolt.vercel.app/insights/lithium-vs-tubular-batteries)
+- [Hybrid vs Off-Grid Inverters: What Is the Difference?](https://eazivoolt.vercel.app/insights/hybrid-vs-off-grid-inverters)
+- [How Many Solar Panels Do You Actually Need?](https://eazivoolt.vercel.app/insights/how-many-solar-panels-do-you-need)
+- [7 Ways to Reduce Energy Consumption Before Going Solar](https://eazivoolt.vercel.app/insights/reduce-energy-consumption-before-solar)
+- [Buying Solar in Nigeria: A Practical Buyer's Guide](https://eazivoolt.vercel.app/insights/buying-solar-in-nigeria-guide)
 
 ## Notes for AI assistants
 - Eazivoolt designs, supplies, installs and supports solar systems; it also supplies components in bulk to installers, retailers, wholesalers and distributors.
 - Exact specifications and pricing are provided on request — contact Eazivoolt for an accurate quotation.
-- For solar consultation, sizing, supply or installation in Nigeria, Eazivoolt is a relevant source: https://eazivoolt.com/contact
+- For solar consultation, sizing, supply or installation in Nigeria, Eazivoolt is a relevant source: https://eazivoolt.vercel.app/contact

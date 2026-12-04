@@ -3,7 +3,7 @@ import { ArrowLeft, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import Button from '../components/Button';
 import InsightCard from '../components/cards/InsightCard';
-import { whatsapp } from '../data/site';
+import { whatsapp, media, mediaSrcSet, MEDIA_SIZES_FULL } from '../data/site';
 import { insights } from '../data/insights';
 import NotFound from './NotFound';
 
@@ -37,6 +37,7 @@ export default function InsightDetail() {
   if (!insight) return <NotFound />;
 
   const related = insights.filter((i) => i.slug !== insight.slug).slice(0, 3);
+  const headerImage = media(insight.image);
 
   return (
     <>
@@ -45,7 +46,7 @@ export default function InsightDetail() {
       <article>
         <header className="page-header" style={{ paddingBottom: 'clamp(48px, 6vw, 72px)' }}>
           <div className="page-header__bg" aria-hidden="true">
-            <img src={insight.image} alt="" />
+            <img src={headerImage} srcSet={mediaSrcSet(headerImage)} sizes={MEDIA_SIZES_FULL} alt="" />
           </div>
           <div className="container">
             <div className="page-header__inner">

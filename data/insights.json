@@ -280,5 +280,147 @@
         "text": "Choose a system that can grow. Whether it is adding batteries or extra panels later, expandable designs save you from replacing everything when your needs increase."
       }
     ]
+  },
+  {
+    "slug": "how-long-can-a-solar-battery-power-appliances",
+    "title": "How Long Can a Solar Battery Power Your Appliances?",
+    "category": "Batteries",
+    "readTime": "6 min read",
+    "excerpt": "Battery runtime depends on the total load, the battery's usable capacity and real-world losses. Here is how to estimate it honestly, with a worked example.",
+    "image": "/images/products/lifepo4.webp",
+    "body": [
+      {
+        "type": "p",
+        "text": "The honest answer to \"how long will my battery last?\" is that it depends on three things: how much power your appliances draw (watts), how much usable energy the battery actually stores (watt-hours), and how much is lost along the way. Once you have those, you can estimate runtime instead of guessing."
+      },
+      {
+        "type": "h2",
+        "text": "The basic idea"
+      },
+      {
+        "type": "p",
+        "text": "A battery's capacity is usually given as voltage × amp-hours. For example, a 48V, 100Ah battery stores roughly 4,800 watt-hours (Wh) in total. But you never get all of it in practice — part is held back to protect the battery, and the inverter converts DC to AC with some loss."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Usable depth of discharge: lithium (LiFePO4) is often run to about 80–90% of capacity; tubular (lead-acid) is usually held to around 50% to preserve life.",
+          "Inverter efficiency: expect roughly 85–90% of stored energy to reach your appliances.",
+          "Temperature and age: very hot conditions and battery ageing reduce usable capacity over time."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Working estimate: runtime (hours) ≈ (usable energy in Wh × inverter efficiency) ÷ running load in watts. Treat every number here as an assumption you should confirm for your own battery and inverter."
+      },
+      {
+        "type": "h2",
+        "text": "A worked example (illustrative only)"
+      },
+      {
+        "type": "p",
+        "text": "Imagine a home with a 5,000Wh usable lithium battery (about 5kWh after the reserve is set aside) powering a modest evening load: a fridge at roughly 150W average, four LED bulbs totalling about 40W, a TV at about 100W and two fans at about 70W each. That is about 430W running at once."
+      },
+      {
+        "type": "p",
+        "text": "At an assumed 90% inverter efficiency: (5,000Wh × 0.9) ÷ 430W ≈ 10.5 hours. That figure is an illustration, not a promise — it assumes the appliances run continuously at those averages and that nothing else draws power."
+      },
+      {
+        "type": "h2",
+        "text": "Why runtime claims can mislead"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nameplate capacity is not usable capacity.",
+          "Fridges and pumps cycle on and off and surge when they start, so real draw varies.",
+          "Adding \"just one more\" appliance shortens runtime faster than people expect.",
+          "Comfort and habits matter: heavy loads at night drain far more than daytime use."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Do not treat a calculation as a guaranteed battery lifespan or uptime. Real performance depends on your usage, settings and equipment. Use sizing to plan, then confirm the details with your supplier."
+      },
+      {
+        "type": "h2",
+        "text": "The takeaway"
+      },
+      {
+        "type": "p",
+        "text": "To improve runtime, either reduce the load, choose a larger battery, or both. The key is to know your figures before you buy, not after."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-choose-the-right-inverter",
+    "title": "How to Choose the Right Inverter for Your Solar System",
+    "category": "Inverters",
+    "readTime": "5 min read",
+    "excerpt": "The inverter has to carry your normal loads, survive motor surges and match your battery. Here is what to compare before you buy.",
+    "image": "/images/products/hybrid-inverters.webp",
+    "body": [
+      {
+        "type": "p",
+        "text": "The inverter converts the DC power from your panels and batteries into the AC power your appliances use, and it manages where power comes from at any moment. Choose one that is too small and it will shut down under load; choose one that is far too large and you overpay. The right choice follows good sizing."
+      },
+      {
+        "type": "h2",
+        "text": "1. Size it to your loads, including surges"
+      },
+      {
+        "type": "p",
+        "text": "Add up the appliances you expect to run at the same time. Then look at surge: motors in fridges, freezers, pumps and air conditioners can briefly draw several times their running power when they start. An inverter must handle that spike, usually for a few seconds, without tripping."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Continuous rating: the power it can supply all day.",
+          "Surge rating: the short-term power it can supply when a motor starts.",
+          "Efficiency: higher efficiency means less energy wasted as heat."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "2. Match the inverter to your battery"
+      },
+      {
+        "type": "p",
+        "text": "The inverter and battery have to work as a pair. Their voltages must match, and for lithium batteries it helps if they communicate so the inverter knows the battery's state of charge. Mixed or mismatched components are a common cause of poor performance."
+      },
+      {
+        "type": "h2",
+        "text": "3. Choose the type that fits your situation"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hybrid: works with solar, batteries and the grid — good where you have grid access and want backup plus savings.",
+          "Off-grid: for sites without dependable grid supply, designed to run everything from solar and battery.",
+          "Pure sine wave output: the clean, stable AC that sensitive electronics expect.",
+          "Expandability: an inverter you can add batteries or panels to later saves you from replacing the whole system."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Oversizing wastes money; undersizing causes nuisance shutdowns. The goal is to cover your real loads with sensible headroom — usually decided after a load assessment, not before."
+      },
+      {
+        "type": "h2",
+        "text": "A practical Nigerian example"
+      },
+      {
+        "type": "p",
+        "text": "A home with a fridge, a freezer, a TV, fans, lights and an occasional water pump will run a steady load of perhaps one to two kilowatts, but the fridge, freezer and pump each surge when they start. The inverter must cover the steady load comfortably and the surge without tripping, which is why sizing only to the running watts is not enough."
+      },
+      {
+        "type": "h2",
+        "text": "The takeaway"
+      },
+      {
+        "type": "p",
+        "text": "Choose your inverter after you understand your loads and your battery, not before. When all three — array, battery and inverter — are matched, the system performs as designed."
+      }
+    ]
   }
 ]

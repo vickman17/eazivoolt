@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Google Search Console verification (already configured) -->
     <meta name="google-site-verification" content="zEX-7wNTHmF49zjkJuhiSxSDinTD1AtqLc2RrcwONTE" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -13,9 +14,9 @@
     <title>Eazivoolt | Solar Energy Solutions, Distribution & Consultation in Nigeria</title>
     <meta
       name="description"
-      content="Eazivoolt — a subsidiary of EaziPlux Africa — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation and sizing, equipment supply, installation and project coordination."
+      content="Eazivoolt — a subsidiary of EaziPlux — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation and sizing, equipment supply, installation and project coordination."
     />
-    <link rel="canonical" href="https://eazivoolt.com/" />
+    <link rel="canonical" href="https://eazivoolt.vercel.app/" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
@@ -25,9 +26,9 @@
     <meta property="og:title" content="Eazivoolt | Powering a better energy experience" />
     <meta
       property="og:description"
-      content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux Africa."
+      content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux."
     />
-    <meta property="og:url" content="https://eazivoolt.com/" />
+    <meta property="og:url" content="https://eazivoolt.vercel.app/" />
     <meta
       property="og:image"
       content="%MEDIA_BASE_URL%/image/upload/f_auto,q_auto,w_1200/products/roofarray.jpg"
@@ -37,7 +38,7 @@
     <meta name="twitter:title" content="Eazivoolt | Powering a better energy experience" />
     <meta
       name="twitter:description"
-      content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux Africa."
+      content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux."
     />
     <meta
       name="twitter:image"
@@ -47,13 +48,20 @@
       {
         "@context": "https://schema.org",
         "@type": ["Organization", "LocalBusiness"],
-        "@id": "https://eazivoolt.com/#organization",
+        "@id": "https://eazivoolt.vercel.app/#organization",
         "name": "Eazivoolt",
-        "url": "https://eazivoolt.com",
-        "logo": "https://eazivoolt.com/logo.svg",
-        "parentOrganization": { "@type": "Organization", "name": "EaziPlux Africa" },
+        "url": "https://eazivoolt.vercel.app",
+        "logo": "https://eazivoolt.vercel.app/logo.svg",
+        "parentOrganization": { "@type": "Organization", "name": "EaziPlux" },
         "telephone": "+2349037146462",
-        "email": "eaziplux@gmail.com"
+        "email": "eaziplux@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Lakeview Phase 2, Ago Palace Way",
+          "addressLocality": "Lagos",
+          "addressRegion": "Lagos",
+          "addressCountry": "NG"
+        }
       }
     </script>
     <!--seo-end-->
@@ -78,6 +86,21 @@
         }
       </style>
     </noscript>
+
+    <!-- ============================================================
+         ANALYTICS (Google Analytics 4)
+         Not installed — no measurement ID is configured yet. When you
+         have your GA4 Measurement ID (looks like G-XXXXXXXXXX), paste the
+         Google tag snippet below, replacing G-XXXXXXXXXX with the real ID:
+         ============================================================
+         <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+         <script>
+           window.dataLayer = window.dataLayer || [];
+           function gtag(){dataLayer.push(arguments);}
+           gtag('js', new Date());
+           gtag('config', 'G-XXXXXXXXXX');
+         </script>
+         ============================================================ -->
   </head>
   <body>
     <div id="root"></div>
