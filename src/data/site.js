@@ -22,7 +22,7 @@ export function img(prompt, size = 'landscape_4_3') {
    empty in development to serve the local public/images/ files. */
 
 // Base is empty in dev (falls back to /images/products/…) and points at the CDN in prod.
-const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE_URL || '').trim().replace(/\/+$/, '');
+const MEDIA_BASE = (import.meta.env.MEDIA_BASE_URL || '').trim().replace(/\/+$/, '');
 
 // Local dev serves media from public/images/products/…; the CDN stores the
 // same files under /products/…, so rewrite the folder when building CDN URLs.
