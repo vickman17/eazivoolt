@@ -5,26 +5,20 @@ import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
 import InsightCard from '../components/cards/InsightCard';
-import { img } from '../data/site';
-import { insights, insightCategories } from '../data/insights';
+import { media } from '../data/site';
+import { useInsights } from '../data/useInsights';
 
-const HEADER_IMAGE = img(
-  'Flat lay of solar energy learning materials, notebook, inverter manual and small solar component on a clean desk, soft natural light, editorial style',
-  'landscape_16_9'
-);
+const HEADER_IMAGE = media('/images/products/generator.jpg');
 
 export default function Insights() {
   const [active, setActive] = useState('All');
-  const list = active === 'All' ? insights : insights.filter((i) => i.category === active);
-  const cats = ['All', ...insightCategories];
+  const articles = useInsights();
+  const list = active === 'All' ? articles : articles.filter((i) => i.category === active);
+  const cats = ['All', ...new Set(articles.map((i) => i.category).filter(Boolean))];
 
   return (
     <>
-      <SEO
-        title="Insights"
-        description="Educational articles on solar energy, batteries, inverters, system sizing, energy efficiency and buying advice for Nigerian homes and businesses."
-        image={HEADER_IMAGE}
-      />
+      <SEO />
 
       <PageHeader
         eyebrow="Insights & Education"

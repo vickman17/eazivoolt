@@ -2,9 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://eazivoolt.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://eazivoolt.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://eazivoolt.com/solutions</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://eazivoolt.com/solutions</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/residential-solar</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/commercial-solar</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/energy-consultation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/equipment-supply</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/installations</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/after-sales</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/solutions/streetlighting</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://eazivoolt.com/products</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://eazivoolt.com/projects</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://eazivoolt.com/insights</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://eazivoolt.com/insights/solar-system-sizing-watts-hours-autonomy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/insights/lithium-vs-tubular-batteries</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/insights/hybrid-vs-off-grid-inverters</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/insights/how-many-solar-panels-do-you-need</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/insights/reduce-energy-consumption-before-solar</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/insights/buying-solar-in-nigeria-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://eazivoolt.com/partnership</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://eazivoolt.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

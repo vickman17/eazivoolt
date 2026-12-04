@@ -5,7 +5,7 @@ import Button from '../components/Button';
 export default function NotFound() {
   return (
     <>
-      <SEO title="Page Not Found" description="The page you are looking for could not be found." />
+      <SEO title="Page Not Found" description="The page you are looking for could not be found." noindex />
       <section className="section section--dark" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
         <div className="container text-center" style={{ paddingTop: 80 }}>
           <span className="eyebrow eyebrow--dark" style={{ justifyContent: 'center' }}>

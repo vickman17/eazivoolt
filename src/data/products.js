@@ -1,4 +1,4 @@
-import { img } from './site';
+import { productGallery } from './site';
 
 /* ============================================================
    Products
@@ -8,17 +8,20 @@ import { img } from './site';
 
    IMAGES
    ------
-   Each product's `images` is a list of candidate LOCAL files served
-   from the site root, tried in order until one loads:
-       public/images/products/<slug>.webp
-       public/images/products/<slug>.jpg
-       public/images/products/<slug>.jpeg
-       public/images/products/<slug>.png
-   Drop your photo into that folder using the product slug as the
-   filename — any of the extensions above works, no code change needed.
-   `fallbackImage` — the generated placeholder — is used only while no
-   local file is found. To change which extensions are tried, pass your
-   own list: localImage('hybrid-inverters', ['avif', 'webp', 'jpg']).
+   All card images are LOCAL, served from public/images/products/.
+   Each `gallery` is a list of slides; each slide is a list of candidate
+   files tried in order across supported extensions (webp → jpg → jpeg → png).
+   Drop more photos into that folder (named as below) to extend a gallery.
+
+   File names used here:
+     monocrystalline-solar-panels ... mono, monoanti
+     hybrid-inverters .............. hybrid-inverters, offGrid, mppt
+     offGrid ....................... offGrid, hybrid-inverters, lifepo4
+     lifepo4 ....................... lifepo4, hybrid-inverters, offGrid
+     streetlight ................... streetlight, splitLight
+     splitLight .................... splitLight, streetlight
+     pvcable ....................... pvcable, mono, monoanti
+     mppt .......................... mppt, hybrid-inverters, lifepo4
    ============================================================ */
 
 export const productCategories = [
@@ -31,13 +34,6 @@ export const productCategories = [
 ];
 
 const ON_REQUEST = 'On request';
-
-/** Extensions tried, in order, when resolving a local product image. */
-const IMAGE_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
-
-/** Candidate local paths for a product image — one per supported extension. */
-const localImage = (slug, exts = IMAGE_EXTS) =>
-  exts.map((ext) => `/images/products/${slug}.${ext}`);
 
 export const products = [
   {
@@ -60,11 +56,7 @@ export const products = [
       { label: 'Efficiency', value: ON_REQUEST },
       { label: 'Warranty', value: ON_REQUEST },
     ],
-    images: localImage('monocrystalline-solar-panels'),
-    fallbackImage: img(
-      'Close-up of premium monocrystalline solar panel surface with reflection of sky, clean macro product photography',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('mono', 'monoanti', 'monohorizon', 'roofarray'),
   },
   {
     slug: 'hybrid-inverters',
@@ -86,11 +78,7 @@ export const products = [
       { label: 'Battery compatibility', value: ON_REQUEST },
       { label: 'Monitoring', value: 'Model dependent' },
     ],
-    images: localImage('hybrid-inverters'),
-    fallbackImage: img(
-      'Modern hybrid solar inverter mounted on a clean wall with cables, sleek industrial product photography, soft light',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('wthdhybrid', 'vanyohybrid', 'kva2,5', 'kva2,5des'),
   },
   {
     slug: 'offGrid',
@@ -111,11 +99,7 @@ export const products = [
       { label: 'Charge controller', value: 'Model dependent' },
       { label: 'Warranty', value: ON_REQUEST },
     ],
-    images: localImage('offGrid'),
-    fallbackImage: img(
-      'Off-grid solar power system in a rural Nigerian home, wall-mounted inverter and battery, warm natural lighting, documentary',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('wthdsetup', 'inverterarray', 'kva11', 'wthd3kva'),
   },
   {
     slug: 'lifepo4',
@@ -137,11 +121,7 @@ export const products = [
       { label: 'Cycle life', value: ON_REQUEST },
       { label: 'Warranty', value: ON_REQUEST },
     ],
-    images: localImage('lifepo4'),
-    fallbackImage: img(
-      'Stack of modern lithium LiFePO4 solar batteries in a rack, clean technical product photography, soft studio light',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('kw8', 'kw15', 'KW2,5', 'KW5', 'V12,100AH', 'vandry'),
   },
   {
     slug: 'streetlight',
@@ -162,14 +142,10 @@ export const products = [
       { label: 'Pole height', value: ON_REQUEST },
       { label: 'Warranty', value: ON_REQUEST },
     ],
-    images: localImage('streetlight'),
-    fallbackImage: img(
-      'Integrated all-in-one solar streetlight on a pole at dusk, modern estate road, premium outdoor product photography',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('streetlight', 'allin', 'allstr', 'allinstr', 'eyes4', 'eyes10', 'eyes10vid', 'eyes20vid' ),
   },
   {
-    slug: 'split-type-solar-streetlights',
+    slug: 'splitLight',
     name: 'Split-Type Solar Streetlights',
     category: 'streetlight',
     categoryLabel: 'Solar Streetlights',
@@ -187,62 +163,50 @@ export const products = [
       { label: 'Battery capacity', value: ON_REQUEST },
       { label: 'Warranty', value: ON_REQUEST },
     ],
-    images: localImage('split-type-solar-streetlights'),
-    fallbackImage: img(
-      'Split-type solar streetlight with separate panel on a tall pole lighting a road at night in Africa, cinematic',
-      'landscape_4_3'
-    ),
+    gallery: productGallery('splitLight', 'split2'),
   },
-  {
-    slug: 'pvcable',
-    name: 'PVC Cables',
-    category: 'pvcable',
-    categoryLabel: 'Accessories',
-    summary:
-      'Roof and ground mounting structures, cables, connectors and protection components to complete a safe, tidy installation.',
-    features: [
-      'Aluminium and galvanised mounting options',
-      'Roof and ground-mount configurations',
-      'DC cabling, connectors and trunking',
-      'Protection and isolation components',
-    ],
-    specs: [
-      { label: 'Mount type', value: 'Roof / Ground' },
-      { label: 'Material', value: ON_REQUEST },
-      { label: 'Cable rating', value: ON_REQUEST },
-      { label: 'Availability', value: 'Sold with systems / bulk' },
-    ],
-    images: localImage('pvcable'),
-    fallbackImage: img(
-      'Solar panel mounting rails, brackets and tidy DC cabling on a rooftop, organised workmanship, professional detail shot',
-      'landscape_4_3'
-    ),
-  },
-  {
-    slug: 'mppt',
-    name: 'Charge Controllers & Monitoring',
-    category: 'pvcable',
-    categoryLabel: 'Accessories',
-    summary:
-      'MPPT charge controllers and monitoring accessories that protect your batteries and help you track system performance.',
-    features: [
-      'MPPT charge controllers available',
-      'Battery protection and regulation',
-      'System monitoring accessories',
-      'Compatible components supplied together',
-    ],
-    specs: [
-      { label: 'Controller type', value: 'MPPT' },
-      { label: 'Current rating', value: ON_REQUEST },
-      { label: 'Monitoring', value: 'App / Display options' },
-      { label: 'Compatibility', value: ON_REQUEST },
-    ],
-    images: localImage('mppt'),
-    fallbackImage: img(
-      'MPPT solar charge controller and monitoring display mounted on a wall, clean technical product photography, soft light',
-      'landscape_4_3'
-    ),
-  },
+  // {
+  //   slug: 'pvcable',
+  //   name: 'PVC Cables',
+  //   category: 'pvcable',
+  //   categoryLabel: 'Accessories',
+  //   summary:
+  //     'Roof and ground mounting structures, cables, connectors and protection components to complete a safe, tidy installation.',
+  //   features: [
+  //     'Aluminium and galvanised mounting options',
+  //     'Roof and ground-mount configurations',
+  //     'DC cabling, connectors and trunking',
+  //     // 'Protection and isolation components',
+  //   ],
+  //   specs: [
+  //     { label: 'Mount type', value: 'Roof / Ground' },
+  //     { label: 'Material', value: ON_REQUEST },
+  //     { label: 'Cable rating', value: ON_REQUEST },
+  //     { label: 'Availability', value: 'Sold with systems / bulk' },
+  //   ],
+  //   gallery: productGallery('pvcable', 'mono', 'monoanti'),
+  // },
+  // {
+  //   slug: 'mppt',
+  //   name: 'Charge Controllers & Monitoring',
+  //   category: 'pvcable',
+  //   categoryLabel: 'Accessories',
+  //   summary:
+  //     'MPPT charge controllers and monitoring accessories that protect your batteries and help you track system performance.',
+  //   features: [
+  //     'MPPT charge controllers available',
+  //     'Battery protection and regulation',
+  //     'System monitoring accessories',
+  //     'Compatible components supplied together',
+  //   ],
+  //   specs: [
+  //     { label: 'Controller type', value: 'MPPT' },
+  //     { label: 'Current rating', value: ON_REQUEST },
+  //     { label: 'Monitoring', value: 'App / Display options' },
+  //     { label: 'Compatibility', value: ON_REQUEST },
+  //   ],
+  //   gallery: productGallery('mppt', 'hybrid-inverters', 'lifepo4'),
+  // },
 ];
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug);

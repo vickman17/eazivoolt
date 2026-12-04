@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Icon from '../Icon';
 
-/** Solution / service card linking to the Solutions page anchor. */
+/** Solution / service card linking to the dedicated solution page. */
 export default function SolutionCard({ solution, dark = false }) {
   return (
     <Link
-      to={`/solutions#${solution.slug}`}
+      to={`/solutions/${solution.slug}`}
       className={`card ${dark ? 'card--dark' : ''}`}
       aria-label={`Learn more about ${solution.title}`}
     >

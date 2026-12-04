@@ -27,3 +27,9 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Product media — served from the CDN, not committed (keeps pushes small)
+public/images/products
+
+# Source photo dump — unreferenced by the app (kept on disk, not in git)
+public/images/EAZIVOOLT

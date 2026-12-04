@@ -4,19 +4,20 @@ import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
+import FAQ from '../components/FAQ';
+import MediaCarousel from '../components/MediaCarousel';
 import SolutionCard from '../components/cards/SolutionCard';
 import ProductCard from '../components/cards/ProductCard';
 import InsightCard from '../components/cards/InsightCard';
-import { img, whatsapp } from '../data/site';
+import { media, mediaSrcSet, MEDIA_SIZES_FULL, MEDIA_SIZES_HALF, whatsapp } from '../data/site';
+import { faqs } from '../data/seo';
 import { solutions } from '../data/solutions';
 import { products } from '../data/products';
 import { projectShowcase } from '../data/projects';
 import { insights } from '../data/insights';
 
-const HERO_IMAGE = img(
-  'Aerial view of a large solar panel array on the rooftop of a modern building in Nigeria at golden hour, warm sunlight, premium architectural photography, cinematic',
-  'landscape_16_9'
-);
+// Real Eazivoolt installation photography — local in dev, CDN in prod.
+const HERO_IMAGE = media('/images/products/roofarray.jpg');
 
 const TRUST = [
   { icon: ShieldCheck, title: 'Quality Components', text: 'Genuine, warranty-backed solar equipment — specified to work together as one system.' },
@@ -25,10 +26,7 @@ const TRUST = [
   { icon: GraduationCap, title: 'Education First', text: 'We help you understand your energy so you can make confident, informed decisions.' },
 ];
 
-const WHY_IMAGE = img(
-  'Solar engineer explaining a solar system design to a Nigerian family in a bright modern living room, warm natural light, professional lifestyle photography',
-  'landscape_4_3'
-);
+const WHY_IMAGE = media('/images/products/solarteam.jpg');
 
 const STATS = [
   { value: 'Residential', label: '& commercial solar' },
@@ -40,16 +38,12 @@ const STATS = [
 export default function Home() {
   return (
     <>
-      <SEO
-        title={null}
-        description="Eazivoolt — a subsidiary of EaziPlux Africa — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation, equipment supply, installation and project coordination."
-        image={HERO_IMAGE}
-      />
+      <SEO />
 
       {/* ---------- Hero ---------- */}
       <section className="hero">
         <div className="hero__bg" aria-hidden="true">
-          <img src={HERO_IMAGE} alt="" />
+          <img src={HERO_IMAGE} srcSet={mediaSrcSet(HERO_IMAGE)} sizes={MEDIA_SIZES_FULL} alt="" />
         </div>
         <div className="container">
           <div className="hero__inner">
@@ -156,7 +150,7 @@ export default function Home() {
               </div>
             </Reveal>
             <Reveal className="split__media" delay="1">
-              <img src={WHY_IMAGE} alt="An Eazivoolt energy consultant explaining a solar design to a family" loading="lazy" />
+              <img src={WHY_IMAGE} srcSet={mediaSrcSet(WHY_IMAGE)} sizes={MEDIA_SIZES_HALF} alt="An Eazivoolt energy consultant explaining a solar design to a family" loading="lazy" />
               <div className="split__badge">
                 <Sparkles size={26} aria-hidden="true" />
                 <div>
@@ -232,7 +226,7 @@ export default function Home() {
             {projectShowcase.map((p, i) => (
               <Reveal className="card card--dark card--flush" delay={i > 0 ? String(i) : undefined} key={p.title}>
                 <div className="card-media">
-                  <img src={p.image} alt={p.title} loading="lazy" />
+                  <MediaCarousel slides={p.gallery} alt={p.title} />
                 </div>
                 <div className="card-body">
                   <h3>{p.title}</h3>
@@ -267,6 +261,13 @@ export default function Home() {
               <InsightCard insight={a} delay={i > 0 ? String(i) : undefined} key={a.slug} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="section section--soft">
+        <div className="container">
+          <FAQ eyebrow="Solar FAQ" title="Solar questions, answered" items={faqs.home} />
         </div>
       </section>
 

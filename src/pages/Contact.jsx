@@ -5,22 +5,18 @@ import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import ContactForm from '../components/ContactForm';
+import FAQ from '../components/FAQ';
 import Icon from '../components/Icon';
-import { img, whatsapp, contact, socials, serviceAreas } from '../data/site';
+import { media, mediaSrcSet, MEDIA_SIZES_HALF, whatsapp, contact, socials, serviceAreas } from '../data/site';
+import { faqs } from '../data/seo';
 
-const HEADER_IMAGE = img(
-  'Friendly Nigerian customer service advisor with headset at a modern desk, warm welcoming lighting, professional corporate photography',
-  'landscape_16_9'
-);
+const HEADER_IMAGE = media('/images/products/solarteam.jpg');
+const CONSULT_IMAGE = media('/images/products/installation.jpg');
 
 export default function Contact() {
   return (
     <>
-      <SEO
-        title="Contact"
-        description="Contact Eazivoolt via WhatsApp, phone or email, or send a consultation request. Serving Lagos, Abuja and nationwide across Nigeria."
-        image={HEADER_IMAGE}
-      />
+      <SEO />
 
       <PageHeader
         eyebrow="Contact & Consultations"
@@ -132,8 +128,16 @@ export default function Contact() {
             ))}
           </Reveal>
           <p className="text-center mt-24" style={{ fontSize: '0.86rem', color: 'var(--text-soft)' }}>
-            Coverage areas are indicative — contact us to confirm availability for your location.
+            We supply and deliver nationwide across Nigeria — message us to confirm availability for your
+            location.
           </p>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="section">
+        <div className="container">
+          <FAQ eyebrow="Contact FAQ" title="Getting in touch & getting answers" items={faqs.contact} />
         </div>
       </section>
 
@@ -162,10 +166,9 @@ export default function Contact() {
             </Reveal>
             <Reveal className="split__media split__media--dark" delay="1">
               <img
-                src={img(
-                  'Consultant and client reviewing a solar system proposal at a table with a laptop, natural light, professional',
-                  'landscape_4_3'
-                )}
+                src={CONSULT_IMAGE}
+                srcSet={mediaSrcSet(CONSULT_IMAGE)}
+                sizes={MEDIA_SIZES_HALF}
                 alt="A solar consultation in progress"
                 loading="lazy"
               />

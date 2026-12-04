@@ -7,6 +7,14 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    proxy: {
+      // Dev-only: forward admin/blog API calls to the Node backend
+      // (run `npm run server` in a second terminal).
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true,
+      },
+    },
   },
   build: {
     outDir: 'dist',

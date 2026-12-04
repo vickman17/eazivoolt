@@ -5,8 +5,12 @@
   "type": "module",
   "description": "Eazivoolt (a subsidiary of EaziPlux Africa) - Solar energy solutions, distribution, consultation and project coordination.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "server": "node server/index.mjs",
+    "start": "npm run build && node server/index.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:spa": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

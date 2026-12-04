@@ -1,19 +1,18 @@
 import { useState } from 'react';
-import { ArrowRight, Info, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
+import MediaCarousel from '../components/MediaCarousel';
 import ProjectCard from '../components/cards/ProjectCard';
-import { img, whatsapp } from '../data/site';
+import { media, mediaSrcSet, MEDIA_SIZES_HALF, whatsapp } from '../data/site';
 import { projects, projectCategories, projectShowcase } from '../data/projects';
 
-const HEADER_IMAGE = img(
-  'Large solar installation in progress on a commercial rooftop in Nigeria, panels and cranes, wide documentary aerial view, warm light',
-  'landscape_16_9'
-);
+const HEADER_IMAGE = media('/images/products/industins.jpg');
+const COORDINATION_IMAGE = media('/images/products/solarteam.jpg');
 
 const CATEGORY_LABEL = Object.fromEntries(projectCategories.map((c) => [c.slug, c.label]));
 
@@ -23,11 +22,7 @@ export default function Projects() {
 
   return (
     <>
-      <SEO
-        title="Projects"
-        description="Explore the types of solar projects Eazivoolt designs, supplies and coordinates — residential, commercial, institutional, streetlighting and hybrid systems."
-        image={HEADER_IMAGE}
-      />
+      <SEO />
 
       <PageHeader
         eyebrow="Projects & Portfolio"
@@ -43,14 +38,14 @@ export default function Projects() {
           <SectionHeading
             eyebrow="What we deliver"
             title="The kinds of projects we take on"
-            description="Illustrative examples of the project types our services cover."
+            description="A look at the solar work we design, supply and coordinate across Nigeria."
             center
           />
           <div className="grid grid--3">
             {projectShowcase.map((p, i) => (
               <Reveal className="card card--flush" delay={i > 0 ? String(i) : undefined} key={p.title}>
                 <div className="card-media">
-                  <img src={p.image} alt={p.title} loading="lazy" />
+                  <MediaCarousel slides={p.gallery} alt={p.title} />
                 </div>
                 <div className="card-body">
                   <h3>{p.title}</h3>
@@ -62,20 +57,14 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* ---------- Portfolio (placeholders) ---------- */}
+      {/* ---------- Portfolio ---------- */}
       <section className="section">
         <div className="container">
           <SectionHeading
             eyebrow="Portfolio"
             title="Featured projects"
-            description="Filter by category. Entries marked as awaiting content will be replaced with real Eazivoolt project details and photos."
+            description="Filter by category to explore solar installations we have delivered across Nigeria."
           />
-
-          <Reveal className="placeholder-note mb-24">
-            <Info size={16} aria-hidden="true" />
-            These entries are placeholders. We never publish unverified projects, clients or testimonials — real
-            project content will appear here when confirmed.
-          </Reveal>
 
           <div className="filters" role="tablist" aria-label="Project categories">
             {projectCategories.map((cat) => (
@@ -135,10 +124,9 @@ export default function Projects() {
             </Reveal>
             <Reveal className="split__media split__media--dark" delay="1">
               <img
-                src={img(
-                  'Project manager reviewing solar installation plans with technicians on site, hard hats, professional documentary photography',
-                  'landscape_4_3'
-                )}
+                src={COORDINATION_IMAGE}
+                srcSet={mediaSrcSet(COORDINATION_IMAGE)}
+                sizes={MEDIA_SIZES_HALF}
                 alt="Project coordination on a solar installation site"
                 loading="lazy"
               />

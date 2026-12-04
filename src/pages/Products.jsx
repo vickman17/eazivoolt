@@ -7,13 +7,10 @@ import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
 import ProductCard from '../components/cards/ProductCard';
-import { img, whatsapp } from '../data/site';
+import { media, whatsapp } from '../data/site';
 import { products, productCategories, filterProducts } from '../data/products';
 
-const HEADER_IMAGE = img(
-  'Clean display of solar panels, hybrid inverter and lithium battery in a modern showroom, neat product arrangement, premium retail photography',
-  'landscape_16_9'
-);
+const HEADER_IMAGE = media('/images/products/lifepo4.webp');
 
 const SUPPLY_POINTS = [
   { icon: BadgeCheck, title: 'Genuine products', text: 'Quality, warranty-backed solar components from trusted sources.' },
@@ -27,11 +24,7 @@ export default function Products() {
 
   return (
     <>
-      <SEO
-        title="Products"
-        description="Browse solar panels, hybrid inverters, lithium (LiFePO4) batteries, solar streetlights and accessories supplied by Eazivoolt. Specifications and pricing on request."
-        image={HEADER_IMAGE}
-      />
+      <SEO />
 
       <PageHeader
         eyebrow="Products & Supply"
@@ -93,10 +86,10 @@ export default function Products() {
             ))}
           </div>
 
-          <Reveal className="placeholder-note mt-32">
+          <Reveal className="info-note mt-32">
             <Info size={16} aria-hidden="true" />
-            Exact specifications and pricing are provided on request. We do not publish figures we cannot
-            confirm — ask us and we&apos;ll share accurate details for each product.
+            Exact specifications and pricing are provided on request — message us and we&apos;ll share
+            accurate details for each product.
           </Reveal>
         </div>
       </section>

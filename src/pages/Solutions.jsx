@@ -5,14 +5,14 @@ import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
+import FAQ from '../components/FAQ';
 import Icon from '../components/Icon';
-import { img, whatsapp } from '../data/site';
+import { media, mediaSrcSet, MEDIA_SIZES_HALF, whatsapp } from '../data/site';
+import { faqs } from '../data/seo';
 import { solutions } from '../data/solutions';
 
-const HEADER_IMAGE = img(
-  'Solar engineers and consultants planning a solar power project on a rooftop at golden hour, blueprints and tablets, premium documentary photography',
-  'landscape_16_9'
-);
+// Real Eazivoolt installation photography — local in dev, CDN in prod.
+const HEADER_IMAGE = media('/images/products/installation.jpg');
 
 const CONSULT_STEPS = [
   { num: '01', title: 'Share your needs', text: 'Tell us about your appliances, site and what you want power to do for you.' },
@@ -63,7 +63,7 @@ export default function Solutions() {
                 style={{ scrollMarginTop: 100 }}
               >
                 <Reveal className="split__media">
-                  <img src={s.image} alt={s.title} loading="lazy" />
+                  <img src={s.image} srcSet={mediaSrcSet(s.image)} sizes={MEDIA_SIZES_HALF} alt={s.title} loading="lazy" />
                   <div className="split__badge">
                     <Icon name={s.icon} size={26} />
                     <div>
@@ -133,6 +133,13 @@ export default function Solutions() {
               Book a consultation
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="section section--soft">
+        <div className="container">
+          <FAQ eyebrow="Solar services FAQ" title="Common questions about our solar services" items={faqs.solutions} />
         </div>
       </section>
 

@@ -1,9 +1,12 @@
-import { img } from './site';
-
 /* ============================================================
    Solutions / Services
-   Descriptions are capability-level (no fabricated metrics).
+   Descriptions are capability-level.
+
+   IMAGES: real Eazivoolt work — solution images resolve through the
+   media() helper (local in dev, CDN in prod).
    ============================================================ */
+
+import { media } from './site';
 
 export const solutions = [
   {
@@ -22,10 +25,7 @@ export const solutions = [
       'Installation supervision and commissioning',
       'Usage guidance and after-sales support',
     ],
-    image: img(
-      'Modern Nigerian home exterior at golden hour with discreet rooftop solar panels, premium architectural photography, warm natural light',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/wthd5kwset.jpg'),
   },
   {
     slug: 'commercial-solar',
@@ -43,10 +43,7 @@ export const solutions = [
       'Project coordination and staged rollout',
       'Performance review and maintenance planning',
     ],
-    image: img(
-      'Commercial office building in Africa with large solar array on roof, clean modern architecture, blue sky, professional photography',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/vaninst.jpg'),
   },
   {
     slug: 'energy-consultation',
@@ -64,10 +61,7 @@ export const solutions = [
       'Inverter and array matching',
       'Clear specification document and options',
     ],
-    image: img(
-      'Energy consultant reviewing solar system sizing documents and a tablet with an engineer in a bright modern office, professional',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/inverterarray.jpg'),
   },
   {
     slug: 'equipment-supply',
@@ -85,10 +79,7 @@ export const solutions = [
       'Solar streetlights and accessories',
       'Bulk supply and distribution support',
     ],
-    image: img(
-      'Warehouse of solar panels, inverters and lithium batteries neatly stacked, clean industrial supply depot, professional photography',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/hybrid-inverters.webp'),
   },
   {
     slug: 'installations',
@@ -106,10 +97,7 @@ export const solutions = [
       'Handover walkthrough and documentation',
       'Optional post-installation review',
     ],
-    image: img(
-      'Solar technicians installing photovoltaic panels on a rooftop, safety gear, teamwork, bright daylight, documentary photography',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/pvcable.jpg'),
   },
   {
     slug: 'after-sales',
@@ -127,10 +115,7 @@ export const solutions = [
       'Warranty and replacement support',
       'Upgrade advice as your needs change',
     ],
-    image: img(
-      'Technician inspecting an inverter and battery bank on a wall, tablet in hand, clean modern installation, professional',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/industins.jpg'),
   },
   {
     slug: 'streetlighting',
@@ -148,10 +133,7 @@ export const solutions = [
       'Community and estate deployments',
       'Installation coordination and support',
     ],
-    image: img(
-      'Modern solar streetlights lining a clean paved road at dusk in a residential estate, warm sky, premium photography',
-      'landscape_4_3'
-    ),
+    image: media('/images/products/streetlight.jpg'),
   },
 ];
 

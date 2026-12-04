@@ -7,21 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#143524" />
 
-    <!-- Primary SEO -->
-    <title>Eazivoolt | Solar Energy Solutions, Distribution & Consultation</title>
+    <!-- Primary SEO (replaced per-route at build time by scripts/prerender.mjs) -->
+    <!--seo-start-->
+    <title>Eazivoolt | Solar Energy Solutions, Distribution & Consultation in Nigeria</title>
     <meta
       name="description"
-      content="Eazivoolt — a subsidiary of EaziPlux Africa — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation, equipment supply, installation and project coordination."
+      content="Eazivoolt — a subsidiary of EaziPlux Africa — delivers premium solar energy solutions across Nigeria: residential and commercial solar, energy consultation and sizing, equipment supply, installation and project coordination."
     />
-    <meta
-      name="keywords"
-      content="solar energy Nigeria, solar panels, hybrid inverters, lithium batteries, solar streetlights, energy consultation, solar installation, Eazivoolt, EaziPlux Africa"
-    />
-    <meta name="author" content="Eazivoolt" />
-    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://eazivoolt.com/" />
-
-    <!-- Open Graph -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eazivoolt" />
     <meta property="og:title" content="Eazivoolt | Powering a better energy experience" />
@@ -30,16 +27,38 @@
       content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux Africa."
     />
     <meta property="og:url" content="https://eazivoolt.com/" />
-    <meta property="og:image" content="/og-image-placeholder.svg" />
-
-    <!-- Twitter -->
+    <meta
+      property="og:image"
+      content="%VITE_MEDIA_BASE_URL%/image/upload/f_auto,q_auto,w_1200/products/roofarray.jpg"
+    />
+    <meta property="og:locale" content="en_NG" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Eazivoolt | Powering a better energy experience" />
     <meta
       name="twitter:description"
       content="Premium solar energy solutions, distribution, consultation and project coordination for homes and businesses across Nigeria. A subsidiary of EaziPlux Africa."
     />
-    <meta name="twitter:image" content="/og-image-placeholder.svg" />
+    <meta
+      name="twitter:image"
+      content="%VITE_MEDIA_BASE_URL%/image/upload/f_auto,q_auto,w_1200/products/roofarray.jpg"
+    />
+    <script type="application/ld+json" data-seo-ld>
+      {
+        "@context": "https://schema.org",
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": "https://eazivoolt.com/#organization",
+        "name": "Eazivoolt",
+        "url": "https://eazivoolt.com",
+        "logo": "https://eazivoolt.com/logo.svg",
+        "parentOrganization": { "@type": "Organization", "name": "EaziPlux Africa" },
+        "telephone": "+2349037146462",
+        "email": "hello@eazivoolt.com"
+      }
+    </script>
+    <!--seo-end-->
+
+    <!-- Media CDN (Cloudinary) — warm up the connection early -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +67,16 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Ensure all reveal-on-scroll content is visible without JavaScript -->
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

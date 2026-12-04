@@ -5,20 +5,12 @@ import Button from '../components/Button';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
-import { img, whatsapp } from '../data/site';
+import { media, mediaSrcSet, MEDIA_SIZES_HALF, whatsapp } from '../data/site';
 
-const HEADER_IMAGE = img(
-  'Wide view of a solar installation team reviewing plans on site in Nigeria, professional documentary photography, warm afternoon light',
-  'landscape_16_9'
-);
-const STORY_IMAGE = img(
-  'Modern solar-powered home in Nigeria with rooftop panels at sunrise, premium architectural photography, calm and aspirational',
-  'landscape_4_3'
-);
-const MISSION_IMAGE = img(
-  'Solar technician and engineer studying a solar array in the field, tablets and safety gear, focused and professional',
-  'landscape_4_3'
-);
+// Real Eazivoolt installation photography — local in dev, CDN in prod.
+const HEADER_IMAGE = media('/images/products/industins.jpg');
+const STORY_IMAGE = media('/images/products/roofarray.jpg');
+const MISSION_IMAGE = media('/images/products/vaninst.jpg');
 
 const VALUES = [
   { icon: ShieldCheck, title: 'Integrity', text: 'We recommend honestly and specify precisely — even when a smaller system is the right answer.' },
@@ -39,11 +31,7 @@ const APPROACH = [
 export default function About() {
   return (
     <>
-      <SEO
-        title="About Us"
-        description="Eazivoolt, a subsidiary of EaziPlux Africa, is a Nigerian solar energy brand built on honest consultation, quality components and dependable installations — learn our story, mission, vision and values."
-        image={HEADER_IMAGE}
-      />
+      <SEO />
 
       <PageHeader
         eyebrow="About Eazivoolt"
@@ -77,7 +65,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal className="split__media" delay="1">
-              <img src={STORY_IMAGE} alt="A solar-powered home in Nigeria at sunrise" loading="lazy" />
+              <img src={STORY_IMAGE} srcSet={mediaSrcSet(STORY_IMAGE)} sizes={MEDIA_SIZES_HALF} alt="A solar-powered home in Nigeria at sunrise" loading="lazy" />
             </Reveal>
           </div>
         </div>
@@ -159,7 +147,7 @@ export default function About() {
         <div className="container">
           <div className="split split--reverse">
             <Reveal className="split__media" delay="1">
-              <img src={MISSION_IMAGE} alt="Engineers reviewing a solar array in the field" loading="lazy" />
+              <img src='/eazivoolt.png' alt="Engineers reviewing a solar array in the field" loading="lazy" />
             </Reveal>
             <Reveal>
               <span className="eyebrow">Our commitment</span>
