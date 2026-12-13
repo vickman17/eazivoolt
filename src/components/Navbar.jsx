@@ -71,6 +71,7 @@ export default function Navbar() {
               size="sm"
               icon={ArrowRight}
               iconRight
+              data-wa-location="header"
             >
               Request Consultation
             </Button>
@@ -121,6 +122,7 @@ export default function Navbar() {
             variant="gold"
             icon={ArrowRight}
             iconRight
+            data-wa-location="header"
           >
             Request Consultation
           </Button>

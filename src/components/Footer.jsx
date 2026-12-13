@@ -26,7 +26,15 @@ export default function Footer() {
               and businesses across Nigeria. {brand.name} is {brand.parentLine.toLowerCase()}.
             </p>
             <div className="footer__cta">
-              <Button href={whatsapp.catalogue} external variant="gold" size="sm" icon={ArrowRight} iconRight>
+              <Button
+                href={whatsapp.catalogue}
+                external
+                variant="gold"
+                size="sm"
+                icon={ArrowRight}
+                iconRight
+                data-wa-location="footer"
+              >
                 View Catalogue
               </Button>
             </div>
@@ -48,7 +56,12 @@ export default function Footer() {
             <div className="footer__contact">
               <p>
                 <MessageCircle size={17} aria-hidden="true" />
-                <a href={whatsapp.enquiry()} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={whatsapp.enquiry()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-location="footer"
+                >
                   WhatsApp Enquiries
                 </a>
               </p>

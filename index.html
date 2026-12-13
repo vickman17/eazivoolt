@@ -66,25 +66,21 @@
     </script>
     <!--seo-end-->
 
-    <!--Google tag manager start-->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVPDL274"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!---Google tag manager close-->
-<!--Google analytic tag-->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-45DKH0JCH5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- ============================================================
+         Analytics — Google Analytics 4 (single installation)
+         Measurement ID: G-45DKH0JCH5
+         This is the only place a Google tag is loaded and the only place
+         gtag() is defined. All event tracking (generate_lead,
+         whatsapp_click) is sent from src/utils/analytics.js.
+         ============================================================ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45DKH0JCH5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-45DKH0JCH5');
-</script>
-<!--Google analytic yag close-->
+      gtag('config', 'G-45DKH0JCH5');
+    </script>
 
 
     <!-- Media CDN (Cloudinary) — warm up the connection early -->
@@ -108,20 +104,6 @@
       </style>
     </noscript>
 
-    <!-- ============================================================
-         ANALYTICS (Google Analytics 4)
-         Not installed — no measurement ID is configured yet. When you
-         have your GA4 Measurement ID (looks like G-XXXXXXXXXX), paste the
-         Google tag snippet below, replacing G-XXXXXXXXXX with the real ID:
-         ============================================================
-         <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-         <script>
-           window.dataLayer = window.dataLayer || [];
-           function gtag(){dataLayer.push(arguments);}
-           gtag('js', new Date());
-           gtag('config', 'G-XXXXXXXXXX');
-         </script>
-         ============================================================ -->
   </head>
   <body>
     <div id="root"></div>

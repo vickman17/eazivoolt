@@ -31,7 +31,15 @@ export default function ProductCard({ product, delay }) {
         ) : null}
 
         <div className="card-foot">
-          <Button href={quoteHref} external variant="primary" size="sm" icon={MessageCircle} block>
+          <Button
+            href={quoteHref}
+            external
+            variant="primary"
+            size="sm"
+            icon={MessageCircle}
+            block
+            data-wa-location="product_card"
+          >
             Request Quote
           </Button>
         </div>

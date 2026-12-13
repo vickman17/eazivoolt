@@ -10,6 +10,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Eazivoolt on WhatsApp"
+      data-wa-location="floating_button"
     >
       <span className="wa-float__icon" aria-hidden="true">
         <MessageCircle size={22} strokeWidth={2.2} color="#fff" />
