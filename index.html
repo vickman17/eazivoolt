@@ -70,8 +70,13 @@
          Analytics — Google Analytics 4 (single installation)
          Measurement ID: G-45DKH0JCH5
          This is the only place a Google tag is loaded and the only place
-         gtag() is defined. All event tracking (generate_lead,
-         whatsapp_click) is sent from src/utils/analytics.js.
+         gtag() is defined. All event tracking (page_view, generate_lead,
+         whatsapp_click, ...) is sent from src/utils/analytics.js.
+
+         send_page_view:false — the automatic page_view is disabled so the
+         app can send a single, enriched page_view (page_name, page_title,
+         page_url, page_path, visitor_id, session_id, ...) for both the
+         initial load and every client-side route change.
          ============================================================ -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-45DKH0JCH5"></script>
     <script>
@@ -79,7 +84,7 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-45DKH0JCH5');
+      gtag('config', 'G-45DKH0JCH5', { send_page_view: false });
     </script>
 
 

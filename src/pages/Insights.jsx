@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
@@ -7,6 +7,8 @@ import CTABand from '../components/CTABand';
 import InsightCard from '../components/cards/InsightCard';
 import { media } from '../data/site';
 import { insights as articles } from '../data/insights';
+import { trackBlogListView } from '../utils/analytics';
+import { trackMetaViewContent } from '../utils/metaPixel';
 
 const HEADER_IMAGE = media('/images/products/generator.jpg');
 
@@ -14,6 +16,12 @@ export default function Insights() {
   const [active, setActive] = useState('All');
   const list = active === 'All' ? articles : articles.filter((i) => i.category === active);
   const cats = ['All', ...new Set(articles.map((i) => i.category).filter(Boolean))];
+
+  // Blog listing view — kept distinct from individual article (BlogView) views.
+  useEffect(() => {
+    trackBlogListView();
+    trackMetaViewContent({ contentName: 'Insights', contentCategory: 'Blog', contentType: 'blog_listing' });
+  }, []);
 
   return (
     <>

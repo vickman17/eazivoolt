@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -5,6 +6,8 @@ import Button from '../components/Button';
 import InsightCard from '../components/cards/InsightCard';
 import { whatsapp, media, mediaSrcSet, MEDIA_SIZES_FULL } from '../data/site';
 import { insights } from '../data/insights';
+import { trackBlogView } from '../utils/analytics';
+import { trackMetaBlogView } from '../utils/metaPixel';
 import NotFound from './NotFound';
 
 function BodyBlock({ block, index }) {
@@ -33,6 +36,13 @@ function BodyBlock({ block, index }) {
 export default function InsightDetail() {
   const { slug } = useParams();
   const insight = insights.find((i) => i.slug === slug);
+
+  // Blog view — recorded whenever an article opens (title/slug/category only).
+  useEffect(() => {
+    if (!insight) return;
+    trackBlogView({ slug: insight.slug, title: insight.title, category: insight.category });
+    trackMetaBlogView({ slug: insight.slug, title: insight.title, category: insight.category });
+  }, [slug]);
 
   if (!insight) return <NotFound />;
 

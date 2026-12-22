@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Send, CheckCircle2, MessageCircle } from 'lucide-react';
 import { whatsapp } from '../data/site';
 import { solutions } from '../data/solutions';
-import { trackContactEnquiry } from '../utils/analytics';
-import { trackMetaLead } from '../utils/metaPixel';
+import { trackContactEnquiry, trackFormStart, trackFormSubmit } from '../utils/analytics';
+import { trackMetaLead, trackMetaFormStart, trackMetaFormSubmit } from '../utils/metaPixel';
 import Button from './Button';
 
 const initial = { name: '', email: '', phone: '', interest: '', message: '' };
@@ -18,8 +18,18 @@ export default function ContactForm({ compact = false }) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const startedRef = useRef(false);
+
+  // FormStart — reported once, the first time the visitor interacts.
+  const onFirstInteraction = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackFormStart();
+    trackMetaFormStart();
+  };
 
   const update = (field) => (e) => {
+    onFirstInteraction();
     setValues((v) => ({ ...v, [field]: e.target.value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
@@ -37,6 +47,11 @@ export default function ContactForm({ compact = false }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // FormSubmit — every submit attempt, before validation.
+    trackFormSubmit();
+    trackMetaFormSubmit();
+
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) {
@@ -67,7 +82,7 @@ export default function ContactForm({ compact = false }) {
   };
 
   return (
-    <form className="form-grid" onSubmit={handleSubmit} noValidate>
+    <form className="form-grid" onSubmit={handleSubmit} onFocus={onFirstInteraction} noValidate>
       <div className="field">
         <label htmlFor="cf-name">
           Full name <span className="req">*</span>

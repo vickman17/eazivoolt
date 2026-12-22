@@ -11,6 +11,7 @@ import Icon from '../components/Icon';
 import SolutionCard from '../components/cards/SolutionCard';
 import { whatsapp } from '../data/site';
 import { solutions, getSolution } from '../data/solutions';
+import { trackViewContent } from '../utils/analytics';
 import { trackMetaViewContent } from '../utils/metaPixel';
 import NotFound from './NotFound';
 
@@ -25,9 +26,10 @@ export default function SolutionDetail() {
   const { slug } = useParams();
   const solution = getSolution(slug);
 
-  // Meta ViewContent — a solution page was viewed (title only, no customer data).
+  // Content view — a solution page was viewed (title only, no customer data).
   useEffect(() => {
     if (solution) {
+      trackViewContent({ contentName: solution.title, contentCategory: 'Solution' });
       trackMetaViewContent({ contentName: solution.title, contentCategory: 'Solution' });
     }
   }, [slug]);
