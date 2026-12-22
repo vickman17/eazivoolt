@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, MessageCircle, Info, ShieldCheck, Truck, BadgeCheck } from 'lucide-react';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
@@ -9,6 +9,7 @@ import CTABand from '../components/CTABand';
 import ProductCard from '../components/cards/ProductCard';
 import { media, whatsapp } from '../data/site';
 import { products, productCategories, filterProducts } from '../data/products';
+import { trackMetaViewContent } from '../utils/metaPixel';
 
 const HEADER_IMAGE = media('/images/products/lifepo4.webp');
 
@@ -23,6 +24,12 @@ export default function Products() {
   const list = filterProducts(active);
   // Products that carry verified, model-level specifications.
   const specProducts = list.filter((p) => p.models?.length);
+
+  // Meta ViewContent — the products catalogue page was viewed.
+  // Fires once per page view, not on category filter changes.
+  useEffect(() => {
+    trackMetaViewContent({ contentName: 'Products & Supply', contentCategory: 'Product' });
+  }, []);
 
   return (
     <>

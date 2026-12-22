@@ -3,6 +3,7 @@ import { Send, CheckCircle2, MessageCircle } from 'lucide-react';
 import { whatsapp } from '../data/site';
 import { solutions } from '../data/solutions';
 import { trackContactEnquiry } from '../utils/analytics';
+import { trackMetaLead } from '../utils/metaPixel';
 import Button from './Button';
 
 const initial = { name: '', email: '', phone: '', interest: '', message: '' };
@@ -55,9 +56,11 @@ export default function ContactForm({ compact = false }) {
 
     window.open(whatsapp.enquiry(lines.join('\n')), '_blank', 'noopener,noreferrer');
 
-    // Valid enquiry handed off to WhatsApp. No form data is sent to GA4 —
-    // this counts the website-side conversion, not a sent WhatsApp message.
+    // Valid enquiry handed off to WhatsApp. No form data is sent to GA4 or
+    // the Meta Pixel — this counts the website-side handoff, not a sent
+    // WhatsApp message or a sale.
     trackContactEnquiry();
+    trackMetaLead();
 
     setSent(true);
     setValues(initial);

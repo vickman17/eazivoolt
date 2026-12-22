@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -10,6 +11,7 @@ import Icon from '../components/Icon';
 import SolutionCard from '../components/cards/SolutionCard';
 import { whatsapp } from '../data/site';
 import { solutions, getSolution } from '../data/solutions';
+import { trackMetaViewContent } from '../utils/metaPixel';
 import NotFound from './NotFound';
 
 const STEPS = [
@@ -22,6 +24,13 @@ const STEPS = [
 export default function SolutionDetail() {
   const { slug } = useParams();
   const solution = getSolution(slug);
+
+  // Meta ViewContent — a solution page was viewed (title only, no customer data).
+  useEffect(() => {
+    if (solution) {
+      trackMetaViewContent({ contentName: solution.title, contentCategory: 'Solution' });
+    }
+  }, [slug]);
 
   if (!solution) return <NotFound />;
 

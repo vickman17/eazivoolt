@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import ScrollToTop from './components/ScrollToTop';
 import { trackWhatsAppClick } from './utils/analytics';
+import { trackMetaPageView, trackMetaContact } from './utils/metaPixel';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -45,11 +46,22 @@ const whatsappLocationFor = (pathname) => {
 export default function App() {
   const { pathname } = useLocation();
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const lastTrackedPath = useRef(pathname);
+
+  // Meta PageView for client-side navigation. The first render is skipped
+  // because the pixel base code in index.html already fires PageView for the
+  // initial page load, and the ref keeps it from firing twice for the same
+  // route (StrictMode remounts, same-route re-renders).
+  useEffect(() => {
+    if (pathname === lastTrackedPath.current) return;
+    lastTrackedPath.current = pathname;
+    trackMetaPageView();
+  }, [pathname]);
 
   // WhatsApp conversion tracking for every wa.me link on the site, in one
   // place: the click is reported once, from the anchor actually clicked.
-  // The contact form is not a wa.me link, so it reports `generate_lead`
-  // separately and is never counted here as an ordinary WhatsApp click.
+  // The contact form is not a wa.me link, so it reports `generate_lead` /
+  // Meta `Lead` separately and is never counted here as an ordinary click.
   useEffect(() => {
     const onClick = (event) => {
       const target = event.target;
@@ -57,6 +69,7 @@ export default function App() {
       const link = target.closest('a[href^="https://wa.me/"]');
       if (!link) return;
       trackWhatsAppClick(link.dataset.waLocation || whatsappLocationFor(window.location.pathname));
+      trackMetaContact();
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
