@@ -1,9 +1,13 @@
 /* Client for the admin/blog backend (EazivooltServer).
-   All calls default to same-origin /api — Vite proxies it to the backend in
-   dev (see vite.config.js) and production can either proxy it or point
-   VITE_API_BASE_URL straight at the deployed backend origin. */
+   Every endpoint lives under <origin>/api.
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+   - dev: same-origin /api — Vite proxies it to the backend (see vite.config.js).
+   - production: set VITE_API_BASE_URL to the deployed backend ORIGIN, e.g.
+     https://eazivoolt.onrender.com. The "/api" prefix is added automatically,
+     so a bare origin and an explicit ".../api" value both work. */
+
+const rawBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const API_BASE = rawBase ? (rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`) : '/api';
 const TOKEN_KEY = 'eazivoolt.admin.token';
 
 export const getToken = () => {
@@ -100,3 +104,4 @@ export const uploadMedia = async (kind, file) => {
   }
   return res.json();
 };
+

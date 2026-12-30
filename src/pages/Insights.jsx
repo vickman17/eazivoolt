@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
 import InsightCard from '../components/cards/InsightCard';
@@ -12,11 +11,28 @@ import { trackMetaViewContent } from '../utils/metaPixel';
 
 const HEADER_IMAGE = media('/images/products/generator.jpg');
 
+const timeOf = (article) => new Date(article.publishedAt || article.createdAt || 0).getTime();
+
+/**
+ * Group articles into one section per category, newest-first everywhere:
+ * posts inside a section are ordered latest→oldest, and the sections
+ * themselves are ordered by their most recent post.
+ */
+function groupByCategory(articles) {
+  const groups = new Map();
+  for (const article of articles) {
+    const key = article.category || 'More';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(article);
+  }
+  return [...groups.entries()]
+    .map(([category, items]) => ({ category, items: [...items].sort((a, b) => timeOf(b) - timeOf(a)) }))
+    .sort((a, b) => timeOf(b.items[0]) - timeOf(a.items[0]));
+}
+
 export default function Insights() {
-  const [active, setActive] = useState('All');
   const { list: articles } = useInsights();
-  const list = active === 'All' ? articles : articles.filter((i) => i.category === active);
-  const cats = ['All', ...new Set(articles.map((i) => i.category).filter(Boolean))];
+  const groups = groupByCategory(articles);
 
   // Blog listing view — kept distinct from individual article (BlogView) views.
   useEffect(() => {
@@ -41,29 +57,24 @@ export default function Insights() {
           <SectionHeading
             eyebrow="Knowledge centre"
             title="Guides, explained simply"
-            description="Filter by topic to find the guidance you need."
+            description="Browse by topic — each section shows the latest guides first."
           />
 
-          <Reveal className="filters" role="tablist" aria-label="Insight categories">
-            {cats.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={active === cat}
-                className={`filter-pill ${active === cat ? 'is-active' : ''}`}
-                onClick={() => setActive(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </Reveal>
-
-          <div className="article-grid">
-            {list.map((a, i) => (
-              <InsightCard insight={a} delay={i % 3 ? String(i % 3) : undefined} key={a.slug} />
-            ))}
-          </div>
+          {groups.map(({ category, items }) => (
+            <div className="insight-group" key={category}>
+              <div className="insight-group__head">
+                <h2 className="insight-group__title">{category}</h2>
+                <span className="insight-group__count">
+                  {items.length} {items.length === 1 ? 'guide' : 'guides'}
+                </span>
+              </div>
+              <div className="article-grid">
+                {items.map((a, i) => (
+                  <InsightCard insight={a} delay={i % 3 ? String(i % 3) : undefined} key={a.slug} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

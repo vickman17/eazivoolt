@@ -841,6 +841,33 @@ body.menu-open {
   padding-top: 18px;
 }
 
+/* Category sections on the Insights listing */
+.insight-group + .insight-group {
+  margin-top: 56px;
+}
+
+.insight-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.insight-group__title {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.insight-group__count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
 /* Article body (detail page) */
 .prose {
   max-width: 720px;
