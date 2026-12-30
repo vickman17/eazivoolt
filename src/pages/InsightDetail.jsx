@@ -4,11 +4,28 @@ import { ArrowLeft, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import Button from '../components/Button';
 import InsightCard from '../components/cards/InsightCard';
-import { whatsapp, media, mediaSrcSet, MEDIA_SIZES_FULL } from '../data/site';
-import { insights } from '../data/insights';
+import { whatsapp, media, mediaSrcSet, MEDIA_SIZES_FULL, brand } from '../data/site';
+import { useInsights } from '../data/insights';
+import { articleLd, breadcrumbLd, abs } from '../data/seo';
 import { trackBlogView } from '../utils/analytics';
 import { trackMetaBlogView } from '../utils/metaPixel';
 import NotFound from './NotFound';
+
+const formatDate = (value) => {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-NG', { year: 'numeric', month: 'long', day: 'numeric' });
+};
+
+/** Pull a YouTube video ID out of a watch/youtu.be/embed/shorts/live URL. */
+const extractYouTubeId = (url = '') => {
+  const str = String(url).trim();
+  if (!str) return '';
+  if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+  const match = str.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : '';
+};
 
 function BodyBlock({ block, index }) {
   switch (block.type) {
@@ -28,6 +45,22 @@ function BodyBlock({ block, index }) {
           <p>{block.text}</p>
         </div>
       );
+    case 'youtube': {
+      const videoId = block.videoId || extractYouTubeId(block.youtubeUrl);
+      if (!videoId) return null;
+      return (
+        <div className="video-embed" key={index}>
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            title="YouTube video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      );
+    }
     default:
       return <p key={index}>{block.text}</p>;
   }
@@ -35,6 +68,7 @@ function BodyBlock({ block, index }) {
 
 export default function InsightDetail() {
   const { slug } = useParams();
+  const { list: insights, status } = useInsights();
   const insight = insights.find((i) => i.slug === slug);
 
   // Blog view — recorded whenever an article opens (title/slug/category only).
@@ -44,14 +78,53 @@ export default function InsightDetail() {
     trackMetaBlogView({ slug: insight.slug, title: insight.title, category: insight.category });
   }, [slug]);
 
+  // Hold off on the 404 until the live list has resolved, so an article
+  // published after the last build doesn't flash "not found".
+  if (!insight && status !== 'ready' && status !== 'error') {
+    return (
+      <section className="section">
+        <div className="container">
+          <p>Loading article…</p>
+        </div>
+      </section>
+    );
+  }
+
   if (!insight) return <NotFound />;
 
   const related = insights.filter((i) => i.slug !== insight.slug).slice(0, 3);
   const headerImage = media(insight.image);
+  const published = formatDate(insight.publishedAt);
+
+  const seoTitle = insight.seoTitle || insight.title;
+  const seoDescription = insight.seoDescription || insight.excerpt;
+  const canonical = insight.canonical || abs(`/insights/${insight.slug}`);
+  const keywords = [insight.primaryKeyword, ...(insight.relatedKeywords || [])].filter(Boolean);
+  const jsonLd = [
+    articleLd(insight),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Insights', path: '/insights' },
+      { name: insight.title, path: `/insights/${insight.slug}` },
+    ]),
+  ];
 
   return (
     <>
-      <SEO />
+      <SEO
+        title={`${seoTitle} | ${brand.name}`}
+        description={seoDescription}
+        image={insight.socialImage || insight.image}
+        type="article"
+        canonical={canonical}
+        ogTitle={insight.socialTitle || seoTitle}
+        ogDescription={insight.socialDescription || seoDescription}
+        keywords={keywords}
+        publishedTime={insight.publishedAt}
+        modifiedTime={insight.updatedAt || insight.publishedAt}
+        noindex={!!insight.noindex}
+        jsonLd={jsonLd}
+      />
 
       <article>
         <header className="page-header" style={{ paddingBottom: 'clamp(48px, 6vw, 72px)' }}>
@@ -69,6 +142,8 @@ export default function InsightDetail() {
               <p>{insight.excerpt}</p>
               <p style={{ marginTop: 16, fontSize: '0.9rem', color: 'var(--gold)', fontWeight: 600 }}>
                 {insight.category} · {insight.readTime}
+                {published ? ` · ${published}` : ''}
+                {insight.author ? ` · ${insight.author}` : ''}
               </p>
             </div>
           </div>

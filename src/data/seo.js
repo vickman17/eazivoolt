@@ -13,13 +13,30 @@ import { siteMeta, brand, contact, serviceAreas, media } from './site';
 import { solutions } from './solutions';
 import { products } from './products';
 import { projects } from './projects';
-import { insights } from './insights';
+
+/** Published articles for the current build. Seeded from the CMS API by
+ *  scripts/prerender.mjs (and by the client bootstrap in src/main.jsx) via
+ *  setArticles(); empty on the client bundle until then. */
+let articles = [];
 
 /** Canonical site origin (no trailing slash). */
 export const SITE_URL = siteMeta.url.replace(/\/+$/, '');
 
 /** Absolute URL for a site-relative path. */
 export const abs = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+
+/** Safe ISO date string (YYYY-MM-DD or full ISO) — returns '' for invalid/absent input. */
+export const isoDate = (value) => {
+  if (!value) return '';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
+};
+
+/** YYYY-MM-DD for sitemap <lastmod>. */
+export const isoDay = (value) => {
+  const iso = isoDate(value);
+  return iso ? iso.slice(0, 10) : '';
+};
 
 /** Default social/share image — a real Eazivoolt rooftop solar installation. */
 export const DEFAULT_OG_IMAGE = media('/images/products/roofarray.jpg');
@@ -191,18 +208,37 @@ export const faqLd = (items) => ({
   })),
 });
 
-export const articleLd = (insight) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: insight.title,
-  description: insight.excerpt,
-  image: resolveImage(insight.image),
-  articleSection: insight.category,
-  inLanguage: 'en-NG',
-  author: { '@type': 'Organization', name: brand.name },
-  publisher: { '@id': `${SITE_URL}/#organization` },
-  mainEntityOfPage: abs(`/insights/${insight.slug}`),
-});
+export const articleLd = (insight) => {
+  const url = abs(`/insights/${insight.slug}`);
+  const headline = (insight.seoTitle || insight.title || '').trim();
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline,
+    description: (insight.seoDescription || insight.excerpt || '').trim() || undefined,
+    image: [resolveImage(insight.socialImage || insight.image)],
+    articleSection: insight.category || undefined,
+    inLanguage: 'en-NG',
+    author: { '@type': 'Organization', name: (insight.author || brand.name).trim() },
+    publisher: {
+      '@type': 'Organization',
+      name: brand.name,
+      logo: { '@type': 'ImageObject', url: abs('/logo.svg') },
+    },
+    mainEntityOfPage: url,
+    url,
+  };
+  const published = isoDate(insight.publishedAt);
+  const modified = isoDate(insight.updatedAt || insight.dateModified);
+  if (published) ld.datePublished = published;
+  if (modified || published) ld.dateModified = modified || published;
+  const keywords = [insight.primaryKeyword, ...(insight.relatedKeywords || [])]
+    .map((k) => (k || '').trim())
+    .filter(Boolean);
+  if (keywords.length) ld.keywords = keywords.join(', ');
+  return ld;
+};
 
 /* ---------- Frequently asked questions ---------- */
 /* Plain-language answers to the questions people actually search.
@@ -362,16 +398,24 @@ function buildPageMeta() {
       'Learn about solar with Eazivoolt insights: system sizing, batteries, inverters, solar panels, energy efficiency and buying solar in Nigeria — clear, practical guides written for Nigerian homes and businesses.',
     jsonLd: [
       breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }]),
-      itemListLd(insights.map(articleLd), 'Eazivoolt solar insights and guides'),
+      itemListLd(articles.map(articleLd), 'Eazivoolt solar insights and guides'),
     ],
   };
 
-  insights.forEach((a) => {
+  articles.forEach((a) => {
     map[`/insights/${a.slug}`] = {
-      title: brandSuffix(a.title),
-      description: a.excerpt,
-      image: a.image,
+      title: brandSuffix(a.seoTitle || a.title),
+      description: a.seoDescription || a.excerpt,
+      image: a.socialImage || a.image,
+      ogTitle: a.socialTitle || a.seoTitle || a.title,
+      ogDescription: a.socialDescription || a.seoDescription || a.excerpt,
+      // Manual canonical override wins; otherwise the article's own URL is used.
+      canonical: a.canonical || '',
       type: 'article',
+      noindex: !!a.noindex,
+      publishedTime: isoDate(a.publishedAt),
+      modifiedTime: isoDate(a.updatedAt || a.publishedAt),
+      keywords: [a.primaryKeyword, ...(a.relatedKeywords || [])].filter(Boolean),
       jsonLd: [
         articleLd(a),
         breadcrumbLd([
@@ -406,21 +450,37 @@ function buildPageMeta() {
   return map;
 }
 
-export const pageMeta = buildPageMeta();
+export let pageMeta = buildPageMeta();
 
 /** Ordered list of paths to pre-render to static HTML. */
-export const PRERENDER_ROUTES = [
-  '/',
-  '/about',
-  '/solutions',
-  ...solutions.map((s) => `/solutions/${s.slug}`),
-  '/products',
-  '/projects',
-  '/insights',
-  ...insights.map((a) => `/insights/${a.slug}`),
-  '/partnership',
-  '/contact',
-];
+function buildRoutes() {
+  return [
+    '/',
+    '/about',
+    '/solutions',
+    ...solutions.map((s) => `/solutions/${s.slug}`),
+    '/products',
+    '/projects',
+    '/insights',
+    ...articles.map((a) => `/insights/${a.slug}`),
+    '/partnership',
+    '/contact',
+  ];
+}
+
+export let PRERENDER_ROUTES = buildRoutes();
+
+/**
+ * Seed the published-article list used to build article metadata, the route
+ * list and the sitemap. Called by scripts/prerender.mjs at build time and by the
+ * client bootstrap in src/main.jsx, so the whole SEO surface is driven by the
+ * CMS (MongoDB) rather than any committed file.
+ */
+export function setArticles(list) {
+  articles = Array.isArray(list) ? list : [];
+  pageMeta = buildPageMeta();
+  PRERENDER_ROUTES = buildRoutes();
+}
 
 /** Resolve the SEO head data for a given path. */
 export function headFor(path) {
@@ -436,15 +496,47 @@ export function headFor(path) {
       jsonLd: [],
     };
   }
+  // A manual canonical may be an absolute URL or a site-relative path.
+  const canonical = meta.canonical
+    ? /^https?:\/\//i.test(meta.canonical)
+      ? meta.canonical
+      : abs(meta.canonical)
+    : abs(path);
   return {
     title: meta.title,
     description: meta.description,
-    canonical: abs(path),
+    canonical,
+    ogTitle: meta.ogTitle || meta.title,
+    ogDescription: meta.ogDescription || meta.description,
     image: resolveImage(meta.image),
     type: meta.type || 'website',
     noindex: !!meta.noindex,
+    publishedTime: meta.publishedTime || '',
+    modifiedTime: meta.modifiedTime || '',
+    keywords: meta.keywords || [],
     jsonLd: meta.jsonLd || [],
   };
+}
+
+/**
+ * Sitemap entries for every indexable prerendered route. Articles that are
+ * unpublished, archived or explicitly noindex are excluded automatically
+ * because PRERENDER_ROUTES is built from the published-only article list.
+ */
+export function sitemapEntries() {
+  const today = new Date().toISOString().slice(0, 10);
+  return PRERENDER_ROUTES.filter((route) => !headFor(route).noindex).map((route) => {
+    const isDetail = route.startsWith('/solutions/') || route.startsWith('/insights/');
+    const priority = route === '/' ? '1.0' : isDetail ? '0.7' : '0.8';
+    const changefreq = route.startsWith('/insights') ? 'monthly' : 'weekly';
+    let lastmod = today;
+    if (route.startsWith('/insights/')) {
+      const article = articles.find((a) => `/insights/${a.slug}` === route);
+      const day = isoDay(article?.updatedAt || article?.publishedAt);
+      if (day) lastmod = day;
+    }
+    return { loc: `${SITE_URL}${route}`, lastmod, changefreq, priority };
+  });
 }
 
 const esc = (s = '') =>
@@ -460,6 +552,8 @@ const ROBOTS_INDEX =
 /** Build the full <head> SEO markup for a page (used at pre-render time). */
 export function headTagsHtml(meta) {
   const robots = meta.noindex ? 'noindex, follow' : ROBOTS_INDEX;
+  const ogTitle = meta.ogTitle || meta.title;
+  const ogDescription = meta.ogDescription || meta.description;
   const ld = (meta.jsonLd || [])
     .map(
       (obj) =>
@@ -467,23 +561,35 @@ export function headTagsHtml(meta) {
     )
     .join('\n    ');
 
-  return [
+  const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<link rel="canonical" href="${esc(meta.canonical)}" />`,
     `<meta name="robots" content="${robots}" />`,
     `<meta property="og:type" content="${esc(meta.type)}" />`,
     `<meta property="og:site_name" content="${esc(brand.name)}" />`,
-    `<meta property="og:title" content="${esc(meta.title)}" />`,
-    `<meta property="og:description" content="${esc(meta.description)}" />`,
+    `<meta property="og:title" content="${esc(ogTitle)}" />`,
+    `<meta property="og:description" content="${esc(ogDescription)}" />`,
     `<meta property="og:url" content="${esc(meta.canonical)}" />`,
     `<meta property="og:image" content="${esc(meta.image)}" />`,
     `<meta property="og:locale" content="en_NG" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
-    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:title" content="${esc(ogTitle)}" />`,
+    `<meta name="twitter:description" content="${esc(ogDescription)}" />`,
     `<meta name="twitter:image" content="${esc(meta.image)}" />`,
-  ].join('\n    ') + (ld ? `\n    ${ld}` : '');
+  ];
+
+  if (meta.publishedTime) {
+    tags.push(`<meta property="article:published_time" content="${esc(meta.publishedTime)}" />`);
+  }
+  if (meta.modifiedTime) {
+    tags.push(`<meta property="article:modified_time" content="${esc(meta.modifiedTime)}" />`);
+  }
+  if (Array.isArray(meta.keywords) && meta.keywords.length) {
+    tags.push(`<meta name="keywords" content="${esc(meta.keywords.join(', '))}" />`);
+  }
+
+  return tags.join('\n    ') + (ld ? `\n    ${ld}` : '');
 }
 
 export { ROBOTS_INDEX };

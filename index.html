@@ -129,6 +129,12 @@
     <noscript>
       <img height="1" width="1" src="https://www.facebook.com/tr?id=1182864500993011&amp;ev=PageView&amp;noscript=1" alt="" />
     </noscript>
+    <!-- Build-time content snapshot — the published blog articles pulled from
+         the CMS (MongoDB) at build time. scripts/prerender.mjs replaces the
+         contents with the real list and src/main.jsx reads it to seed the store
+         so hydration matches the pre-rendered HTML. Empty in dev, where the app
+         fetches articles live from the API. There is no committed JSON store. -->
+    <script id="__INSIGHTS_DATA__" type="application/json">[]</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

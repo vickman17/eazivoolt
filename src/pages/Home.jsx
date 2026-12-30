@@ -14,7 +14,7 @@ import { faqs } from '../data/seo';
 import { solutions } from '../data/solutions';
 import { products } from '../data/products';
 import { projectShowcase } from '../data/projects';
-import { insights } from '../data/insights';
+import { useInsights } from '../data/insights';
 
 // Real Eazivoolt installation photography — local in dev, CDN in prod.
 const HERO_IMAGE = media('/images/products/roofarray.jpg');
@@ -36,6 +36,7 @@ const STATS = [
 ];
 
 export default function Home() {
+  const { list: insights } = useInsights();
   return (
     <>
       <SEO />

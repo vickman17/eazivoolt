@@ -6,7 +6,7 @@ import SectionHeading from '../components/SectionHeading';
 import CTABand from '../components/CTABand';
 import InsightCard from '../components/cards/InsightCard';
 import { media } from '../data/site';
-import { insights as articles } from '../data/insights';
+import { useInsights } from '../data/insights';
 import { trackBlogListView } from '../utils/analytics';
 import { trackMetaViewContent } from '../utils/metaPixel';
 
@@ -14,6 +14,7 @@ const HEADER_IMAGE = media('/images/products/generator.jpg');
 
 export default function Insights() {
   const [active, setActive] = useState('All');
+  const { list: articles } = useInsights();
   const list = active === 'All' ? articles : articles.filter((i) => i.category === active);
   const cats = ['All', ...new Set(articles.map((i) => i.category).filter(Boolean))];
 

@@ -47,15 +47,24 @@ export const MEDIA_SIZES_HALF = '(max-width: 900px) 100vw, 50vw'; // 2-up split 
 export const MEDIA_SIZES_FULL = '100vw'; // full-bleed heroes
 
 /**
+ * Insert a width transform into a Cloudinary URL. Cloudinary expects the
+ * transform before any version segment, so `/image/upload/v123/x.jpg` becomes
+ * `/image/upload/w_400/v123/x.jpg` and a plain transform list is extended with
+ * the width, e.g. `/image/upload/f_auto,q_auto/x.jpg` → `…/w_400,f_auto,q_auto/…`.
+ */
+const withWidth = (url, width) =>
+  /\/image\/upload\/v\d+\//.test(url)
+    ? url.replace('/image/upload/', `/image/upload/w_${width}/`)
+    : url.replace('/image/upload/', `/image/upload/w_${width},`);
+
+/**
  * Build a `srcset` string for a resolved media URL. Each width becomes a
  * provider transform; returns undefined in dev (or for videos) so no
  * srcset attribute is emitted.
  */
 export const mediaSrcSet = (url, widths = MEDIA_WIDTHS) => {
   if (!MEDIA_BASE || typeof url !== 'string' || !url.includes('/image/upload/')) return undefined;
-  return widths
-    .map((sample) => `${url.replace('/image/upload/', `/image/upload/w_${sample},`)} ${sample}w`)
-    .join(', ');
+  return widths.map((sample) => `${withWidth(url, sample)} ${sample}w`).join(', ');
 };
 
 /* ---------- Local product images ----------
